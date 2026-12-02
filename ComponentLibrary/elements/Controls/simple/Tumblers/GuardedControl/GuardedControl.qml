@@ -87,6 +87,7 @@ ControlState {
                     return { label: Translations.legend(key, Qt.uiLanguage).replace(/\n/g, " "), value: key }
                 })) },
         coverText: { displayName: "Cover text", type: "string", bindable: false, order: 1,
+            multiline: true,
             editorValue: root.coverText ?? root.legacyCoverText,
             visibleWhen: { property: "supportsCoverText", equals: true } },
         coverTranslations: { hidden: true, bindable: false },
@@ -151,55 +152,53 @@ ControlState {
 
             sourceComponent: Item {
                 id: coverArtwork
+                clip: true
                 readonly property var layout: coverLabel.layout
                 // The old item can still be evaluated while the Loader switches to a cover without a legend.
                 readonly property real centerX: width * (layout?.center[0] ?? 0.5)
                 readonly property real centerY: height * (layout?.center[1] ?? 0.5)
                 readonly property real nominalWidth: width * (layout?.size[0] ?? 1)
                 readonly property real nominalHeight: height * (layout?.size[1] ?? 1)
-                // Layout size is expressed in the unrotated label's axes.
-                readonly property bool presetVertical: Math.abs(layout?.rotation || 0) % 180 === 90
-                readonly property real faceWidth: presetVertical ? nominalHeight : nominalWidth
-                readonly property real faceHeight: presetVertical ? nominalWidth : nominalHeight
-                readonly property var bounds: layout?.bounds
-                readonly property real faceLeft: Math.max(0, bounds ? width * bounds[0] : centerX - faceWidth / 2)
-                readonly property real faceTop: Math.max(0, bounds ? height * bounds[1] : centerY - faceHeight / 2)
-                readonly property real faceRight: Math.min(width, bounds ? width * (bounds[0] + bounds[2]) : centerX + faceWidth / 2)
-                readonly property real faceBottom: Math.min(height, bounds ? height * (bounds[1] + bounds[3]) : centerY + faceHeight / 2)
                 readonly property real inset: layout?.plate ? nominalHeight * 0.12 : 0
-                readonly property real roomX: 2 * Math.min(centerX - faceLeft, faceRight - centerX) - 2 * inset
-                readonly property real roomY: 2 * Math.min(centerY - faceTop, faceBottom - centerY) - 2 * inset
+                readonly property real edgePadding: 1
+                // Leave room for half-pixel offset steps even when fitted text fills a dimension.
+                readonly property real roomX: width - 2 * edgePadding - 1
+                readonly property real roomY: height - 2 * edgePadding - 1
                 readonly property real angleRadians: root.coverTextRotation * Math.PI / 180
                 readonly property real cosine: Math.abs(Math.cos(angleRadians))
                 readonly property real sine: Math.abs(Math.sin(angleRadians))
                 readonly property bool vertical: sine > cosine
-                readonly property real lineWidth: vertical ? roomY : roomX
+                readonly property real availableLineWidth: vertical ? roomY : roomX
+                readonly property real lineWidth: fontSize > 0 ? availableLineWidth
+                    : Math.min(availableLineWidth, nominalWidth - 2 * inset)
                 readonly property real lineHeight: vertical ? roomX : roomY
                 readonly property real fitScale: Math.min(1, roomX / rotatedWidth(lineWidth, lineHeight),
                     roomY / rotatedHeight(lineWidth, lineHeight))
-                readonly property int maximumFontSize: Math.max(1, Math.floor(Math.min(roomX, roomY) * fitScale))
+                readonly property int maximumFontSize: Math.max(1, Math.floor(Math.min(nominalHeight, roomX, roomY)))
                 readonly property real fontSize: Math.max(0, Math.min(maximumFontSize, root.coverTextFontSize))
-                readonly property var offsetX: offsetRange(centerX, faceLeft, faceRight,
-                    rotatedWidth(legend.contentWidth, legend.contentHeight), root.coverTextOffsetX)
-                readonly property var offsetY: offsetRange(centerY, faceTop, faceBottom,
-                    rotatedHeight(legend.contentWidth, legend.contentHeight), root.coverTextOffsetY)
+                readonly property real textWidth: Math.min(legend.contentWidth, legend.width)
+                readonly property real textHeight: Math.min(legend.contentHeight, legend.height)
+                readonly property var offsetX: offsetRange(centerX, width,
+                    rotatedWidth(textWidth, textHeight), root.coverTextOffsetX)
+                readonly property var offsetY: offsetRange(centerY, height,
+                    rotatedHeight(textWidth, textHeight), root.coverTextOffsetY)
 
                 function rotatedWidth(w, h) { return cosine * w + sine * h }
                 function rotatedHeight(w, h) { return sine * w + cosine * h }
 
-                function offsetRange(center, first, last, textExtent, requestedOffset) {
-                    const halfExtent = textExtent / 2 + inset
-                    const minimum = Math.min(0, Math.ceil(2 * (first + halfExtent - center)) / 2)
-                    const maximum = Math.max(0, Math.floor(2 * (last - halfExtent - center)) / 2)
+                function offsetRange(center, artworkExtent, textExtent, requestedOffset) {
+                    const halfExtent = textExtent / 2 + edgePadding
+                    const minimum = Math.ceil(2 * (halfExtent - center)) / 2
+                    const maximum = Math.floor(2 * (artworkExtent - halfExtent - center)) / 2
                     return { min: minimum, max: maximum,
                              value: Math.max(minimum, Math.min(maximum, requestedOffset)) }
                 }
 
                 Rectangle {
-                    x: coverArtwork.faceLeft
-                    y: coverArtwork.faceTop
-                    width: coverArtwork.faceRight - x
-                    height: coverArtwork.faceBottom - y
+                    width: coverArtwork.nominalWidth
+                    height: coverArtwork.nominalHeight
+                    x: coverArtwork.centerX - width / 2
+                    y: coverArtwork.centerY - height / 2
                     visible: coverArtwork.layout?.plate === true && root.coverLegendText.length > 0
                     radius: height * 0.1
                     gradient: Gradient {
@@ -208,28 +207,21 @@ ControlState {
                     }
                 }
 
-                Item {
-                    x: coverArtwork.faceLeft + coverArtwork.inset
-                    y: coverArtwork.faceTop + coverArtwork.inset
-                    width: coverArtwork.faceRight - coverArtwork.inset - x
-                    height: coverArtwork.faceBottom - coverArtwork.inset - y
+                CockpitLegend {
+                    id: legend
+                    objectName: "coverLegend"
                     clip: true
-
-                    CockpitLegend {
-                        id: legend
-                        objectName: "coverLegend"
-                        x: coverArtwork.centerX - parent.x - width / 2 + coverArtwork.offsetX.value
-                        y: coverArtwork.centerY - parent.y - height / 2 + coverArtwork.offsetY.value
-                        width: coverArtwork.lineWidth * coverArtwork.fitScale
-                        height: coverArtwork.lineHeight * coverArtwork.fitScale
-                        rotation: root.coverTextRotation
-                        text: root.coverLegendText
-                        color: coverArtwork.layout?.color || "#f3ecd5"
-                        font.bold: coverArtwork.layout?.bold === true
-                        font.pixelSize: Math.max(1, Math.round(coverArtwork.fontSize ||
-                            (coverArtwork.nominalHeight - 2 * coverArtwork.inset)
-                                * (coverArtwork.layout?.fontScale || 0.72)))
-                    }
+                    x: coverArtwork.centerX - width / 2 + coverArtwork.offsetX.value
+                    y: coverArtwork.centerY - height / 2 + coverArtwork.offsetY.value
+                    width: coverArtwork.lineWidth * coverArtwork.fitScale
+                    height: coverArtwork.lineHeight * coverArtwork.fitScale
+                    rotation: root.coverTextRotation
+                    text: root.coverLegendText.replace(/[ \t]+$/gm, "")
+                    color: coverArtwork.layout?.color || "#f3ecd5"
+                    font.bold: coverArtwork.layout?.bold === true
+                    font.pixelSize: Math.max(1, Math.round(coverArtwork.fontSize ||
+                        (coverArtwork.nominalHeight - 2 * coverArtwork.inset)
+                            * (coverArtwork.layout?.fontScale || 0.72)))
                 }
             }
         }
