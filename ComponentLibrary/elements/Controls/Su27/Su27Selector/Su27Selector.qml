@@ -21,6 +21,10 @@ RotaryDiscrete {
     property string handleObjectName: "selectorHandle"
     // Zero takes the nominal size of the current handle.
     property real handleSize: 0
+    property real autoHandleScale: 1
+    readonly property real handleResizeExtent: Math.min(width, height)
+    property real _previousHandleExtent: 0
+    property bool _trackHandleResize: false
     readonly property var profileData: Profiles.profiles[profile]
     readonly property real designWidth: profileData?.layout?.width ?? 148
     readonly property real designHeight: profileData?.layout?.height ?? 148
@@ -31,7 +35,12 @@ RotaryDiscrete {
     inputCenterX: selectorFace.centerX
     inputCenterY: selectorFace.centerY
     enabled: profileData !== undefined
-    customProperties: ({ profile: profile, handleStyle: handleStyle, handleSize: handleSize, value: value })
+    customProperties: {
+        const values = { profile: profile, handleStyle: handleStyle, handleSize: handleSize, value: value }
+        if (autoHandleScale !== 1)
+            values.autoHandleScale = autoHandleScale
+        return values
+    }
     propertySchema: ({
         profile: { displayName: "Scale", type: "enum", bindable: false, order: 0,
             values: Profiles.choices(profile), previewComponent: scalePreview },
@@ -46,6 +55,7 @@ RotaryDiscrete {
             max: Math.max(200, Math.ceil(selectorFace.defaultHandleSize * 2), Math.ceil(handleSize)),
             step: 1, unit: "px", wheelEnabled: true,
             editorValue: Math.round(selectorFace.effectiveHandleSize * 10) / 10 },
+        autoHandleScale: { hidden: true, bindable: false },
         value: profileData?.positions
             ? { displayName: "Value", type: "enum", bindable: true, access: "readWrite", order: 3,
                 values: profileData.positions.map((position, index) => ({
@@ -65,11 +75,42 @@ RotaryDiscrete {
                 changed = true
             }
         }
+        if (autoHandleScale !== 1 && customProperties.autoHandleScale !== autoHandleScale) {
+            customProperties.autoHandleScale = autoHandleScale
+            changed = true
+        } else if (autoHandleScale === 1 && customProperties.autoHandleScale !== undefined) {
+            delete customProperties.autoHandleScale
+            changed = true
+        }
         if (changed) customPropertiesChanged()
     }
     onProfileChanged: synchronizePropertyMap()
     onHandleStyleChanged: synchronizePropertyMap()
     onHandleSizeChanged: synchronizePropertyMap()
+    onAutoHandleScaleChanged: synchronizePropertyMap()
+
+    // Loaders restore width and height after creating the item. These initial
+    // dimensions establish the reference without changing saved handle sizes.
+    Component.onCompleted: Qt.callLater(function() {
+        root._previousHandleExtent = root.handleResizeExtent
+        root._trackHandleResize = true
+    })
+    onHandleResizeExtentChanged: {
+        if (!_trackHandleResize || !(handleResizeExtent > 0))
+            return
+
+        const previousExtent = _previousHandleExtent
+        _previousHandleExtent = handleResizeExtent
+        if (!(previousExtent > 0))
+            return
+
+        const ratio = handleResizeExtent / previousExtent
+        if (handleSize > 0)
+            handleSize *= ratio
+        if (!profileData?.layout || autoHandleScale !== 1)
+            autoHandleScale *= ratio
+    }
+
     SelectorFace {
         id: selectorFace
         anchors.fill: parent
@@ -77,6 +118,7 @@ RotaryDiscrete {
         visualAngle: root.visualAngle
         handleStyle: root.handleStyle
         handleSize: root.handleSize
+        autoHandleScale: root.autoHandleScale
     }
 
     Component {
@@ -142,6 +184,7 @@ RotaryDiscrete {
         property real visualAngle: 0
         property string handleStyle: "auto"
         property real handleSize: 0
+        property real autoHandleScale: 1
         property bool showHandle: true
         readonly property var angles: definition ? Profiles.anglesFor(definition) : []
         readonly property string cadScale: definition?.cadScale || ""
@@ -151,7 +194,7 @@ RotaryDiscrete {
         readonly property real layoutScale: layout ? Math.min(width / layout.width, height / layout.height) : 1
         readonly property real centerX: layout ? width / 2 + (layout.centerX - layout.width / 2) * layoutScale : width / 2
         readonly property real centerY: layout ? height / 2 + (layout.centerY - layout.height / 2) * layoutScale : height / 2
-        readonly property real defaultHandleSize: grip.definition.size * layoutScale
+        readonly property real defaultHandleSize: grip.definition.size * (layout ? layoutScale : autoHandleScale)
         readonly property real effectiveHandleSize: handleSize > 0 ? handleSize : defaultHandleSize
 
         AdaptiveSvgImage {

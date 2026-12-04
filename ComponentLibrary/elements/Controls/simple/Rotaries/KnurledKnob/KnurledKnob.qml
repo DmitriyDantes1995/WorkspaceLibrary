@@ -90,43 +90,46 @@ RotaryAnalog {
         id: knobLegends
         readonly property var arcs: root.look?.arcLegends || []
         anchors.centerIn: knobBody
-        width: knobBody.paintedWidth
-        height: knobBody.paintedHeight
+        width: 360
+        height: 360
+        scale: Math.min(knobBody.paintedWidth, knobBody.paintedHeight) / width
+        rotation: knobBody.rotation
         active: arcs.length > 0
-        sourceComponent: Canvas {
+        sourceComponent: Item {
             objectName: "knobArcLegends"
-            rotation: knobBody.rotation
-            readonly property var words: knobLegends.arcs.map(function(legend) {
-                return Translations.legend(legend.key, Qt.uiLanguage)
-            })
 
-            onWordsChanged: requestPaint()
-            onWidthChanged: requestPaint()
-            onHeightChanged: requestPaint()
-            onPaint: {
-                const ctx = getContext("2d")
-                ctx.reset()
-                ctx.clearRect(0, 0, width, height)
-                ctx.translate(width / 2, height / 2)
-                ctx.scale(width / 360, height / 360)
-                ctx.fillStyle = "#fff7e3"
-                ctx.textAlign = "center"
-                ctx.textBaseline = "middle"
+            Repeater {
+                model: knobLegends.arcs
 
-                for (let i = 0; i < words.length; ++i) {
-                    const word = words[i]
-                    const legend = knobLegends.arcs[i]
-                    const centerAngle = legend.angle * Math.PI / 180
-                    const letters = Array.from(word)
-                    const step = legend.direction * 1.22 / Math.max(3, letters.length - 1)
-                    ctx.font = "bold " + Math.min(26, 134 / letters.length) + "px Arial"
-                    for (let j = 0; j < letters.length; ++j) {
-                        const angle = centerAngle + (j - (letters.length - 1) / 2) * step
-                        ctx.save()
-                        ctx.translate(65 * Math.cos(angle), 65 * Math.sin(angle))
-                        ctx.rotate(angle + legend.direction * Math.PI / 2)
-                        ctx.fillText(letters[j], 0, 0)
-                        ctx.restore()
+                delegate: Item {
+                    id: arc
+                    required property var modelData
+                    readonly property var letters: Array.from(
+                        Translations.legend(modelData.key, Qt.uiLanguage))
+                    readonly property real step: modelData.direction
+                        * Math.max(70 / Math.max(3, letters.length - 1), 18)
+
+                    Repeater {
+                        model: arc.letters
+
+                        delegate: Text {
+                            required property int index
+                            required property string modelData
+                            readonly property real angle: arc.modelData.angle
+                                + (index - (arc.letters.length - 1) / 2) * arc.step
+                            readonly property real radians: angle * Math.PI / 180
+
+                            x: knobLegends.width / 2 + 65 * Math.cos(radians) - width / 2
+                            y: knobLegends.height / 2 + 65 * Math.sin(radians) - height / 2
+                            rotation: angle + arc.modelData.direction * 90
+                            text: modelData
+                            textFormat: Text.PlainText
+                            color: "#fff7e3"
+                            font.family: "Arial"
+                            font.bold: true
+                            font.pixelSize: 20
+                            renderType: Text.CurveRendering
+                        }
                     }
                 }
             }

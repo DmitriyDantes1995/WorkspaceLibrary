@@ -10,6 +10,8 @@ ControlState {
     my_type: "GuardedControl"
     my_subtype: my_type
     property string appearance: "horizontal"
+    property bool mirrorHorizontally: false
+    property bool mirrorVertically: false
     readonly property var catalogVariantProperties: ["appearance"]
     // Old scenes may still refer to artwork with baked-in markings.
     property string marking: "standard"
@@ -50,6 +52,10 @@ ControlState {
     customProperties: {
         const values = { appearance: root.appearance, value: root.value,
                          [root.coverPropertyName]: root.coverValue }
+        if (root.mirrorHorizontally)
+            values.mirrorHorizontally = true
+        if (root.mirrorVertically)
+            values.mirrorVertically = true
         if (root.coverPropertyName !== "cover")
             values.coverPropertyName = root.coverPropertyName
         if (root.positionValues.length)
@@ -80,29 +86,37 @@ ControlState {
                          previewSource: Qt.resolvedUrl(style.closed[0]) }
             }) },
         marking: { hidden: true, bindable: false },
+        mirrorHorizontally: { hidden: true, bindable: false },
+        mirrorVertically: { hidden: true, bindable: false },
         coverLegendKey: { displayName: qsTr("Cover inscription"), type: "enum", bindable: false, order: 1,
+            group: "Надпись на крышке",
             visibleWhen: { property: "hasPresetLegend", equals: true },
             values: [{ label: qsTr("None"), value: "" }]
                 .concat((root.look.legend?.keys || []).map(function(key) {
                     return { label: Translations.legend(key, Qt.uiLanguage).replace(/\n/g, " "), value: key }
                 })) },
         coverText: { displayName: "Cover text", type: "string", bindable: false, order: 1,
+            group: "Надпись на крышке",
             multiline: true,
             editorValue: root.coverText ?? root.legacyCoverText,
             visibleWhen: { property: "supportsCoverText", equals: true } },
         coverTranslations: { hidden: true, bindable: false },
         coverTextFontSize: { displayName: "Cover font size (0 = auto)", type: "number", bindable: false,
+            group: "Надпись на крышке",
             min: 0, max: coverLabel.item?.maximumFontSize ?? 0, step: 1, wheelEnabled: true,
             editorValue: coverLabel.item?.fontSize ?? 0, unit: "px", order: 2,
             visibleWhen: { property: "supportsCoverTextLayout", equals: true } },
         coverTextRotation: { displayName: "Cover text rotation", type: "enum", bindable: false, order: 3,
+            group: "Надпись на крышке",
             values: [{ label: "0°", value: 0 }, { label: "90°", value: 90 }, { label: "−90°", value: -90 }],
             visibleWhen: { property: "supportsCoverTextLayout", equals: true } },
         coverTextOffsetX: { displayName: "Cover text offset X", type: "number", bindable: false,
+            group: "Надпись на крышке",
             min: coverLabel.item?.offsetX.min ?? 0, max: coverLabel.item?.offsetX.max ?? 0,
             editorValue: coverLabel.item?.offsetX.value ?? 0, step: 0.5, wheelEnabled: true, unit: "px", order: 4,
             visibleWhen: { property: "supportsCoverTextLayout", equals: true } },
         coverTextOffsetY: { displayName: "Cover text offset Y", type: "number", bindable: false,
+            group: "Надпись на крышке",
             min: coverLabel.item?.offsetY.min ?? 0, max: coverLabel.item?.offsetY.max ?? 0,
             editorValue: coverLabel.item?.offsetY.value ?? 0, step: 0.5, wheelEnabled: true, unit: "px", order: 5,
             visibleWhen: { property: "supportsCoverTextLayout", equals: true } },
@@ -132,6 +146,8 @@ ControlState {
         anchors.fill: parent
         source: Qt.resolvedUrl((root.isCoverOpen ? root.look.open : root.look.closed)[root.frameIndex])
         fillMode: Image.PreserveAspectFit
+        mirror: root.mirrorHorizontally
+        mirrorVertically: root.mirrorVertically
     }
 
     Item {
@@ -139,6 +155,12 @@ ControlState {
         anchors.centerIn: parent
         width: artwork.paintedWidth
         height: artwork.paintedHeight
+        transform: Scale {
+            origin.x: hitSurface.width / 2
+            origin.y: hitSurface.height / 2
+            xScale: root.mirrorHorizontally ? -1 : 1
+            yScale: root.mirrorVertically ? -1 : 1
+        }
 
         Loader {
             id: coverLabel
@@ -215,7 +237,15 @@ ControlState {
                     y: coverArtwork.centerY - height / 2 + coverArtwork.offsetY.value
                     width: coverArtwork.lineWidth * coverArtwork.fitScale
                     height: coverArtwork.lineHeight * coverArtwork.fitScale
-                    rotation: root.coverTextRotation
+                    rotation: root.mirrorHorizontally !== root.mirrorVertically
+                              ? -root.coverTextRotation : root.coverTextRotation
+                    // The inscription follows the mirrored cover and keeps its reading direction.
+                    transform: Scale {
+                        origin.x: legend.width / 2
+                        origin.y: legend.height / 2
+                        xScale: root.mirrorHorizontally ? -1 : 1
+                        yScale: root.mirrorVertically ? -1 : 1
+                    }
                     text: root.coverLegendText.replace(/[ \t]+$/gm, "")
                     color: coverArtwork.layout?.color || "#f3ecd5"
                     font.bold: coverArtwork.layout?.bold === true

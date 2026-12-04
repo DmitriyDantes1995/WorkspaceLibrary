@@ -16,7 +16,7 @@ Item {
     property alias fillMode: image.fillMode
     property alias mipmap: image.mipmap
     property alias cache: image.cache
-    property alias asynchronous: image.asynchronous
+    property bool asynchronous: false
     property alias autoTransform: image.autoTransform
     property alias horizontalAlignment: image.horizontalAlignment
     property alias verticalAlignment: image.verticalAlignment
@@ -40,6 +40,27 @@ Item {
     property int renderSizeBucket: 32
     property int renderDebounceInterval: 90
     property int maximumTextureSize: 4096
+
+    // The Constructor exposes its live zoom state. Runtime windows use the
+    // existing render size buckets and caller-provided loading options.
+    readonly property var _zoomWindow: {
+        const window = root.Window.window
+        return window && ("zoomPreviewActive" in window) ? window : null
+    }
+
+    // Set with the transform observers so only scene content uses viewport culling.
+    property Item _sceneViewport: null
+
+    // Partial overlap counts. Hidden and unsized items are never visible.
+    function _intersectsViewport(viewport) {
+        if (!root.visible || root.width <= 0 || root.height <= 0
+                || viewport.width <= 0 || viewport.height <= 0)
+            return false
+        // The bounding rectangle covers scale, rotation, scroll and pan.
+        const bounds = root.mapToItem(viewport, 0, 0, root.width, root.height)
+        return bounds.x < viewport.width && bounds.y < viewport.height
+                && bounds.x + bounds.width > 0 && bounds.y + bounds.height > 0
+    }
 
     property real _naturalImplicitWidth: 0
     property real _naturalImplicitHeight: 0
@@ -97,7 +118,9 @@ Item {
     function updateSourceSize() {
         // Library previews may instantiate an item only to read its metadata.
         // Its natural dimensions are available without a screen-sized raster.
-        if (!root.Window.window)
+        if (!root.Window.window || (_zoomWindow && _zoomWindow.zoomPreviewActive))
+            return
+        if (_sceneViewport && !_intersectsViewport(_sceneViewport))
             return
         // Let the first load complete at the SVG's natural size. Besides
         // preserving Image-compatible implicit geometry, this only happens
@@ -114,6 +137,26 @@ Item {
         var limit = Math.max(1, maximumTextureSize)
         var targetWidth = Math.min(limit, bucketedSize(mapped.width))
         var targetHeight = Math.min(limit, bucketedSize(mapped.height))
+        if (_zoomWindow) {
+            const ratio = devicePixelRatio()
+            const baseWidth = root.width * ratio
+            const baseHeight = root.height * ratio
+            // An unsized item has no meaningful display scale yet. Keep the
+            // current raster instead of assigning a NaN or zero sourceSize.
+            if (!(baseWidth > 0) || !(baseHeight > 0)
+                    || !(mapped.width > 0) || !(mapped.height > 0))
+                return
+            const displayScale = Math.max(mapped.width / baseWidth, mapped.height / baseHeight)
+            // Power-of-two steps in both directions: a zoomed-out scene gets a
+            // smaller raster (down to 1/4) instead of being downsampled from a
+            // base-size texture. Above 8x the doubling continues so small SVGs
+            // stay sharp at maximum zoom.
+            const exponent = Math.ceil(Math.log2(Math.max(1e-6, displayScale - 1e-9)))
+            const step = Math.pow(2, Math.max(-2, exponent))
+            limit = Math.min(4096, limit)
+            targetWidth = Math.max(1, Math.min(limit, Math.ceil(baseWidth * step)))
+            targetHeight = Math.max(1, Math.min(limit, Math.ceil(baseHeight * step)))
+        }
 
         // Staying in the same bucket means the currently cached SVG raster is
         // already sufficient. Avoid assigning sourceSize and reloading it.
@@ -125,8 +168,27 @@ Item {
     }
 
     function scheduleSourceSizeUpdate() {
-        if (root.Window.window)
+        // Committing exchanges the preview transform for an equivalent scene
+        // transform. It must not extend the wait from the last visible change.
+        if (root.Window.window && !(_zoomWindow && _zoomWindow.zoomPreviewCommitting))
             renderSizeTimer.restart()
+    }
+
+    Connections {
+        target: root._zoomWindow
+        ignoreUnknownSignals: true
+
+        function onZoomPreviewActiveChanged() {
+            if (!root._zoomWindow.zoomPreviewActive && !renderSizeTimer.running)
+                renderSizeTimer.restart()
+        }
+
+        // Emitted once after scrolling, panning or resizing the scene stops.
+        // One grouped update replaces per-SVG tracking of the scene position.
+        function onSceneViewportSettled() {
+            if (root._sceneViewport && !renderSizeTimer.running)
+                root.updateSourceSize()
+        }
     }
 
     function rebuildTransformObservers() {
@@ -139,6 +201,8 @@ Item {
                     targets.add(transform)
             }
         }
+        const viewport = _zoomWindow ? _zoomWindow.zoomSceneViewport : null
+        _sceneViewport = viewport && targets.has(viewport.contentItem) ? viewport : null
 
         var observers = []
         for (var observer of _transformObservers) {
@@ -197,7 +261,7 @@ Item {
 
     Timer {
         id: renderSizeTimer
-        interval: Math.max(0, root.renderDebounceInterval)
+        interval: root._zoomWindow ? 250 : Math.max(0, root.renderDebounceInterval)
         repeat: false
         onTriggered: root.updateSourceSize()
     }
@@ -207,27 +271,37 @@ Item {
         anchors.fill: parent
         source: root.source
         smooth: root.smooth
+        asynchronous: root.asynchronous
+                      || (root._zoomWindow !== null && root._naturalImplicitWidth > 0
+                          && root._naturalImplicitHeight > 0)
         mirrorVertically: root.mirrorVertically
-        retainWhileLoading: root.retainWhileLoading
+        retainWhileLoading: root.retainWhileLoading || root._zoomWindow !== null
         onStatusChanged: {
             if (status === Image.Ready) {
+                const hadNaturalSize = root._naturalImplicitWidth > 0
+                                       && root._naturalImplicitHeight > 0
                 root.captureNaturalImplicitSize()
-                root.updateSourceSize()
+                if (!root._zoomWindow)
+                    root.updateSourceSize()
+                else if (!hadNaturalSize)
+                    root.scheduleSourceSizeUpdate()
             }
         }
     }
 
     onSourceChanged: scheduleSourceSizeUpdate()
+    // A scene SVG shown again may need the raster it skipped while hidden.
+    onVisibleChanged: if (visible && _sceneViewport) scheduleSourceSizeUpdate()
     Window.onWindowChanged: scheduleObserverRebuild()
     Screen.onDevicePixelRatioChanged: scheduleSourceSizeUpdate()
 
     Component.onCompleted: {
         scheduleObserverRebuild()
-        // Avoid one natural-size frame on initial creation. Later geometry
-        // changes remain debounced.
+        // Runtime windows keep their synchronous initial sizing.
         if (image.status === Image.Ready) {
             captureNaturalImplicitSize()
-            updateSourceSize()
+            if (!_zoomWindow)
+                updateSourceSize()
         }
     }
 }
