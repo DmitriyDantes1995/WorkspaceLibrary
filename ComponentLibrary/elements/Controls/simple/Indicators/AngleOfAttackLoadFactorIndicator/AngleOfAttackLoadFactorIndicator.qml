@@ -33,8 +33,8 @@ BaseSceneComponent {
     readonly property real strelka_Alpha_PriborX: 200
     readonly property real strelka_Alpha_PriborY: 205
 
-    readonly property real strelka_NY_PriborX: 203
-    readonly property real strelka_NY_PriborY: 322
+    readonly property real strelka_NY_PriborX: strelka_Alpha_PriborX
+    readonly property real strelka_NY_PriborY: strelka_Alpha_PriborY
 
     supportsGaugeCalibration: true
     readonly property string catalogSection: "round"
@@ -112,15 +112,16 @@ BaseSceneComponent {
             x: root.strelka_Alpha_PriborX
             y: root.strelka_Alpha_PriborY
 
-            width: 1
-            height: 1
+            width: 0
+            height: 0
 
             rotation: root.gaugeNeedleVisualAngle("alpha")
             transformOrigin: Item.Center
 
             AdaptiveSvgImage {
                 source: Qt.resolvedUrl("Strelka_Alpha_Pribor_005.svg")
-                // Основание стрелки находится в pivot
+                width: 52.6
+                height: 286.7
                 anchors.centerIn: parent
                 smooth: true
                 fillMode: Image.PreserveAspectFit
@@ -144,9 +145,9 @@ BaseSceneComponent {
                 id: smallNeedleImage
 
                 source: Qt.resolvedUrl("Strelka_NY_Pribor_005.svg")
-                // Ось вращения: нижняя центральная точка изображения
-                x: -width / 2
-                y: -height
+                width: 52.6
+                height: 286.7
+                anchors.centerIn: parent
 
                 smooth: true
                 antialiasing: true

@@ -97,10 +97,11 @@ RotaryDiscrete {
 
     // Loaders restore width and height after creating the item. These initial
     // dimensions establish the reference without changing saved handle sizes.
-    Component.onCompleted: Qt.callLater(function() {
-        root._previousHandleExtent = root.handleResizeExtent
-        root._trackHandleResize = true
-    })
+    function beginHandleTracking() {
+        _previousHandleExtent = handleResizeExtent
+        _trackHandleResize = true
+    }
+    Component.onCompleted: Qt.callLater(root.beginHandleTracking)
     onHandleResizeExtentChanged: {
         if (!_trackHandleResize || !(handleResizeExtent > 0))
             return

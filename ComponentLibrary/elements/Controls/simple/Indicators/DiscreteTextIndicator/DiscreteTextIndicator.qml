@@ -14,7 +14,11 @@ BaseSceneComponent {
     property int value: 0
     property string preset: "Weapon"
     property bool localizeCaptions: false
-    readonly property var captions: preset === "Gun"
+    readonly property var captions: preset === "ModelKabMode"
+        ? ["///", "Б", "УРС", "НРС", "УРД", "УРБ", "КМГ"]
+        : preset === "ModelKabCount"
+        ? ["///", "10", "20", "30", "40", "НЗ", "1/4", "1/2", "3/4", "К"]
+        : preset === "Gun"
         ? ["1/2", "30", "RDS", "40", "RL", "10", "3/4"]
         : ["A-G", "STP", "LRM", "MRM", "B", "R", "SRM"]
     readonly property var captionOptions: [{label: "Пусто", value: -1}].concat(
@@ -33,7 +37,9 @@ BaseSceneComponent {
         backgroundColor: backgroundColor, textColor: textColor, fontFamily: fontFamily})
     propertySchema: ({
         preset: {displayName: "Набор", type: "enum", bindable: false, order: 0,
-            values: [{label: "Вооружение", value: "Weapon"}, {label: "GUN", value: "Gun"}]},
+            values: [{label: "Вооружение", value: "Weapon"}, {label: "GUN", value: "Gun"},
+                     {label: "ModelKab — режим", value: "ModelKabMode"},
+                     {label: "ModelKab — остаток", value: "ModelKabCount"}]},
         localizeCaptions: {hidden: true, bindable: false},
         value: {displayName: "Надпись", type: "enum", bindable: true, access: "readOnly",
             values: captionOptions, order: 1},

@@ -3,42 +3,42 @@
         {
             "componentPath": "elements/Controls/simple/Indicators/AngleOfAttackLoadFactorIndicator/AngleOfAttackLoadFactorIndicator.qml",
             "customProperties": {
-                "alphaInputMax": 360,
-                "alphaInputMin": 0,
+                "alphaInputMax": 40,
+                "alphaInputMin": -10,
                 "alphaMappingMode": "Linear",
                 "alphaMappingPoints": [
                     {
-                        "input": 0,
-                        "output": 0
+                        "input": -10,
+                        "output": -176
                     },
                     {
-                        "input": 360,
-                        "output": 360
+                        "input": 40,
+                        "output": 2
                     }
                 ],
-                "alphaOutputMaxAngle": 360,
-                "alphaOutputMinAngle": 0,
+                "alphaOutputMaxAngle": 2,
+                "alphaOutputMinAngle": -176,
                 "alphaValue": 0,
-                "loadFactorInputMax": 360,
-                "loadFactorInputMin": 0,
+                "loadFactorInputMax": 10.5,
+                "loadFactorInputMin": -4,
                 "loadFactorMappingMode": "Linear",
                 "loadFactorMappingPoints": [
                     {
-                        "input": 0,
-                        "output": 0
+                        "input": -4,
+                        "output": 164
                     },
                     {
-                        "input": 360,
-                        "output": 360
+                        "input": 10.5,
+                        "output": 20
                     }
                 ],
-                "loadFactorOutputMaxAngle": 360,
-                "loadFactorOutputMinAngle": 0,
+                "loadFactorOutputMaxAngle": 20,
+                "loadFactorOutputMinAngle": 164,
                 "loadFactorValue": 0,
                 "strelka_Alpha_Pribor": 0,
                 "strelka_NY_Pribor": 0
             },
-            "gaugeInstanceOverride": false,
+            "gaugeInstanceOverride": true,
             "height": 107.13690476190492,
             "locked": true,
             "name": "AngleOfAttackLoadFactorIndicator_1",
@@ -332,7 +332,7 @@
             "customProperties": {
                 "backgroundColor": "#afc3c2",
                 "fontFamily": "Arial",
-                "preset": "Weapon",
+                "preset": "ModelKabMode",
                 "textColor": "#ffffff",
                 "value": 0,
                 "localizeCaptions": true
@@ -356,9 +356,9 @@
             "customProperties": {
                 "backgroundColor": "#afc3c2",
                 "fontFamily": "Arial",
-                "preset": "Weapon",
+                "preset": "ModelKabMode",
                 "textColor": "#ffffff",
-                "value": 2,
+                "value": 0,
                 "localizeCaptions": true
             },
             "height": 9.399049881235172,
@@ -380,9 +380,9 @@
             "customProperties": {
                 "backgroundColor": "#afc3c2",
                 "fontFamily": "Arial",
-                "preset": "Weapon",
+                "preset": "ModelKabMode",
                 "textColor": "#ffffff",
-                "value": 1,
+                "value": 0,
                 "localizeCaptions": true
             },
             "height": 9.399049881235172,
@@ -404,9 +404,9 @@
             "customProperties": {
                 "backgroundColor": "#afc3c2",
                 "fontFamily": "Arial",
-                "preset": "Gun",
+                "preset": "ModelKabCount",
                 "textColor": "#ffffff",
-                "value": 1,
+                "value": 0,
                 "localizeCaptions": true
             },
             "height": 9.399049881235172,
@@ -428,42 +428,42 @@
         {
             "componentPath": "elements/Controls/simple/Indicators/EngineRpmIndicator/EngineRpmIndicator.qml",
             "customProperties": {
-                "n1InputMax": 360,
+                "n1InputMax": 110,
                 "n1InputMin": 0,
                 "n1MappingMode": "Linear",
                 "n1MappingPoints": [
                     {
                         "input": 0,
-                        "output": 0
+                        "output": 50
                     },
                     {
-                        "input": 360,
-                        "output": 0
+                        "input": 110,
+                        "output": 390
                     }
                 ],
-                "n1OutputMaxAngle": 360,
-                "n1OutputMinAngle": 0,
+                "n1OutputMaxAngle": 390,
+                "n1OutputMinAngle": 50,
                 "n1Value": 0,
                 "n1_rotation": 0,
-                "n2InputMax": 360,
+                "n2InputMax": 110,
                 "n2InputMin": 0,
                 "n2MappingMode": "Linear",
                 "n2MappingPoints": [
                     {
                         "input": 0,
-                        "output": 0
+                        "output": 50
                     },
                     {
-                        "input": 360,
-                        "output": 0
+                        "input": 110,
+                        "output": 390
                     }
                 ],
-                "n2OutputMaxAngle": 360,
-                "n2OutputMinAngle": 0,
+                "n2OutputMaxAngle": 390,
+                "n2OutputMinAngle": 50,
                 "n2Value": 0,
                 "n2_rotation": 0
             },
-            "gaugeInstanceOverride": false,
+            "gaugeInstanceOverride": true,
             "height": 100.95197030268419,
             "locked": true,
             "name": "EngineRpmIndicator_1",
@@ -486,7 +486,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "MARKER",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "MARKER": {
@@ -514,7 +514,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "INNER ON",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "INNER ON": {
@@ -542,7 +542,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "INTERACT",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "INTERACT": {
@@ -570,7 +570,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "MANUAL PROTEST",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "MANUAL PROTEST": {
@@ -599,7 +599,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "RESERVE",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "RESERVE": {
@@ -627,7 +627,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "LANDING",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "LANDING": {
@@ -655,7 +655,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "TURN",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": true,
                 "m_textTranslations": {
                     "TURN": {
@@ -683,7 +683,7 @@
                 "fontSize": 28,
                 "lampColor": "red",
                 "m_text": "RCS",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "RCS": {
@@ -712,7 +712,7 @@
                 "fontSize": 28,
                 "lampColor": "red",
                 "m_text": "HYD",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "HYD": {
@@ -740,7 +740,7 @@
                 "fontSize": 28,
                 "lampColor": "red",
                 "m_text": "CONTROL MANUALLY",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "CONTROL MANUALLY": {
@@ -769,7 +769,7 @@
                 "fontSize": 28,
                 "lampColor": "red",
                 "m_text": "FIRE",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "FIRE": {
@@ -797,7 +797,7 @@
                 "fontSize": 28,
                 "lampColor": "red",
                 "m_text": "LIMIT",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "LIMIT": {
@@ -825,7 +825,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "RH REHEAT",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "RH REHEAT": {
@@ -853,7 +853,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "LH REHEAT",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "LH REHEAT": {
@@ -881,7 +881,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "RH ENG START",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "RH ENG START": {
@@ -910,7 +910,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "LH ENG START",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "LH ENG START": {
@@ -939,7 +939,8 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "VOR/ILS",
-                "m_value": true,
+                "m_textTranslations": {},
+                "m_value": false,
                 "verticalText": false
             },
             "height": 21.50559006211185,
@@ -962,7 +963,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "STAB TRIM NEUTR",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "STAB TRIM NEUTR": {
@@ -991,7 +992,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "ALL TRIM NEUTR",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "ALL TRIM NEUTR": {
@@ -1020,7 +1021,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "RUD TRIM NEUTR",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "RUD TRIM NEUTR": {
@@ -1049,7 +1050,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "DR CH LOCK OPEN",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "DR CH LOCK OPEN": {
@@ -1078,7 +1079,7 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "DR OH LOCK OPEN",
-                "m_value": true,
+                "m_value": false,
                 "verticalText": false,
                 "m_textTranslations": {
                     "DR OH LOCK OPEN": {
@@ -1107,7 +1108,8 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "",
-                "m_value": true,
+                "m_textTranslations": {},
+                "m_value": false,
                 "verticalText": false
             },
             "height": 18.74482758620732,
@@ -1130,38 +1132,38 @@
             "componentPath": "elements/Controls/simple/Indicators/LeftEngineTemperatureIndicator/LeftEngineTemperatureIndicator.qml",
             "customProperties": {
                 "bolshaya_rotation": 0,
-                "largeNeedleInputMax": 360,
+                "largeNeedleInputMax": 1200,
                 "largeNeedleInputMin": 0,
-                "largeNeedleMappingMode": "ByPoints",
+                "largeNeedleMappingMode": "Linear",
                 "largeNeedleMappingPoints": [
                     {
-                        "input": 8,
-                        "output": 0
+                        "input": 0,
+                        "output": -135
                     },
                     {
-                        "input": 360,
-                        "output": 360
+                        "input": 1200,
+                        "output": 135
                     }
                 ],
-                "largeNeedleOutputMaxAngle": 360,
-                "largeNeedleOutputMinAngle": 0,
+                "largeNeedleOutputMaxAngle": 135,
+                "largeNeedleOutputMinAngle": -135,
                 "largeNeedleValue": 0,
                 "malaya_rotation": 0,
-                "smallNeedleInputMax": 360,
+                "smallNeedleInputMax": 1200,
                 "smallNeedleInputMin": 0,
                 "smallNeedleMappingMode": "Linear",
                 "smallNeedleMappingPoints": [
                     {
                         "input": 0,
-                        "output": 0
+                        "output": 180
                     },
                     {
-                        "input": 360,
-                        "output": 360
+                        "input": 1200,
+                        "output": 4500
                     }
                 ],
-                "smallNeedleOutputMaxAngle": 360,
-                "smallNeedleOutputMinAngle": 0,
+                "smallNeedleOutputMaxAngle": 4500,
+                "smallNeedleOutputMinAngle": 180,
                 "smallNeedleValue": 0
             },
             "gaugeInstanceOverride": true,
@@ -1183,38 +1185,38 @@
             "componentPath": "elements/Controls/simple/Indicators/LeftEngineTemperatureIndicator/LeftEngineTemperatureIndicator.qml",
             "customProperties": {
                 "bolshaya_rotation": 0,
-                "largeNeedleInputMax": 360,
-                "largeNeedleInputMin": 150,
+                "largeNeedleInputMax": 1200,
+                "largeNeedleInputMin": 0,
                 "largeNeedleMappingMode": "Linear",
                 "largeNeedleMappingPoints": [
                     {
                         "input": 0,
-                        "output": 0
+                        "output": -135
                     },
                     {
-                        "input": 360,
-                        "output": 360
+                        "input": 1200,
+                        "output": 135
                     }
                 ],
-                "largeNeedleOutputMaxAngle": 360,
-                "largeNeedleOutputMinAngle": 0,
+                "largeNeedleOutputMaxAngle": 135,
+                "largeNeedleOutputMinAngle": -135,
                 "largeNeedleValue": 0,
                 "malaya_rotation": 0,
-                "smallNeedleInputMax": 360,
+                "smallNeedleInputMax": 1200,
                 "smallNeedleInputMin": 0,
                 "smallNeedleMappingMode": "Linear",
                 "smallNeedleMappingPoints": [
                     {
                         "input": 0,
-                        "output": 0
+                        "output": 180
                     },
                     {
-                        "input": 360,
-                        "output": 360
+                        "input": 1200,
+                        "output": 4500
                     }
                 ],
-                "smallNeedleOutputMaxAngle": 360,
-                "smallNeedleOutputMinAngle": 0,
+                "smallNeedleOutputMaxAngle": 4500,
+                "smallNeedleOutputMinAngle": 180,
                 "smallNeedleValue": 0
             },
             "gaugeInstanceOverride": true,
@@ -1887,7 +1889,7 @@
         {
             "componentPath": "elements/Controls/simple/Indicators/RectangularIndicator/RectangularIndicator.qml",
             "customProperties": {
-                "offColor": "#6DF5F2",
+                "offColor": "#6df5f2",
                 "onColor": "#ff0000",
                 "value": 0
             },
@@ -1908,7 +1910,7 @@
         {
             "componentPath": "elements/Controls/simple/Indicators/RectangularIndicator/RectangularIndicator.qml",
             "customProperties": {
-                "offColor": "#6DF5F2",
+                "offColor": "#6df5f2",
                 "onColor": "#ff0000",
                 "value": 0
             },
@@ -1971,7 +1973,10 @@
         {
             "componentPath": "elements/Controls/simple/Tumblers/2Position/StandardTumbler2Position/StandardTumbler2Position.qml",
             "customProperties": {
-                "oN": 1
+                "appearance": "metal",
+                "oN": 1,
+                "tipColor": "default",
+                "valuePropertyName": "oN"
             },
             "height": 25.982912457912374,
             "locked": false,
@@ -1990,7 +1995,10 @@
         {
             "componentPath": "elements/Controls/simple/Tumblers/2Position/StandardTumbler2Position/StandardTumbler2Position.qml",
             "customProperties": {
-                "oN": 0
+                "appearance": "metal",
+                "oN": 0,
+                "tipColor": "default",
+                "valuePropertyName": "oN"
             },
             "height": 24.53251100751112,
             "locked": true,
@@ -2009,7 +2017,10 @@
         {
             "componentPath": "elements/Controls/simple/Tumblers/2Position/StandardTumbler2Position/StandardTumbler2Position.qml",
             "customProperties": {
-                "oN": 0
+                "appearance": "metal",
+                "oN": 0,
+                "tipColor": "default",
+                "valuePropertyName": "oN"
             },
             "height": 29.488122915616824,
             "locked": true,
@@ -2028,7 +2039,10 @@
         {
             "componentPath": "elements/Controls/simple/Tumblers/2Position/StandardTumbler2Position/StandardTumbler2Position.qml",
             "customProperties": {
-                "oN": 0
+                "appearance": "metal",
+                "oN": 0,
+                "tipColor": "default",
+                "valuePropertyName": "oN"
             },
             "height": 25.715656565656573,
             "locked": true,
@@ -2075,12 +2089,12 @@
             "componentPath": "elements/Controls/Su30/Su30FuelIndicator/Su30FuelIndicator.qml",
             "customProperties": {
                 "leftQuantity": 4,
-                "reserve": 1,
+                "reserve": 0,
                 "rightQuantity": 0,
-                "tank1": 1,
-                "tank3": 1,
-                "tank4": 1,
-                "tankLS": 1
+                "tank1": 0,
+                "tank3": 0,
+                "tank4": 0,
+                "tankLS": 0
             },
             "height": 173.25,
             "locked": false,
@@ -2354,8 +2368,10 @@
         {
             "componentPath": "elements/Controls/Su27/Su27Selector/Su27Selector.qml",
             "customProperties": {
-                "value": 0,
-                "profile": "targetType"
+                "handleSize": 0,
+                "handleStyle": "auto",
+                "profile": "targetType",
+                "value": 0
             },
             "height": 71.82554981049559,
             "locked": true,
@@ -2374,8 +2390,10 @@
         {
             "componentPath": "elements/Controls/Su27/Su27Selector/Su27Selector.qml",
             "customProperties": {
-                "value": 0,
-                "profile": "training"
+                "handleSize": 0,
+                "handleStyle": "auto",
+                "profile": "training",
+                "value": 0
             },
             "height": 60.423497512660795,
             "locked": true,
@@ -2394,8 +2412,10 @@
         {
             "componentPath": "elements/Controls/Su27/Su27Selector/Su27Selector.qml",
             "customProperties": {
-                "value": 0,
-                "profile": "gain"
+                "handleSize": 0,
+                "handleStyle": "auto",
+                "profile": "gain",
+                "value": 0
             },
             "height": 59.87871847966701,
             "locked": true,
@@ -2450,7 +2470,7 @@
             "width": 24.21696252465494,
             "x": 219.8647786251389,
             "y": 510.19763500528734,
-            "z": 0
+            "z": 2
         }
     ],
     "Substrate": [
@@ -5060,16 +5080,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 5.99,
                 "horizontalAlignment": 4,
                 "labelText": "ВИЗУАЛ\nКОРРЕКЦ",
+                "labelTranslations": {
+                    "en": " VISUAL\n  CORR"
+                },
                 "padding": 0,
                 "textColor": "#000000",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": " VISUAL\n  CORR"
-                }
+                "verticalText": false
             },
             "height": 15.582278481012736,
             "locked": false,
@@ -5094,16 +5114,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 5.61,
                 "horizontalAlignment": 1,
                 "labelText": "ТРИММЕР РН",
+                "labelTranslations": {
+                    "en": "RUD  TRIM                            "
+                },
                 "padding": 4,
                 "textColor": "#000000",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "RUD  TRIM                            "
-                }
+                "verticalText": false
             },
             "height": 39.16233766233768,
             "locked": false,
@@ -5128,16 +5148,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 6.18,
                 "horizontalAlignment": 1,
                 "labelText": "ТРИМ РН",
+                "labelTranslations": {
+                    "en": "RUD TRIM"
+                },
                 "padding": 0,
                 "textColor": "#000000",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "RUD TRIM"
-                }
+                "verticalText": false
             },
             "height": 13.566499046297963,
             "locked": false,
@@ -5162,16 +5182,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 8.7,
                 "horizontalAlignment": 1,
                 "labelText": "ОХЛ.\n73",
+                "labelTranslations": {
+                    "en": "COOL\n  73"
+                },
                 "padding": 4,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "COOL\n  73"
-                }
+                "verticalText": false
             },
             "height": 24.324483775811245,
             "locked": false,
@@ -5196,16 +5216,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 5.69,
                 "horizontalAlignment": 1,
                 "labelText": "НОСКИ\nКРЫЛА",
+                "labelTranslations": {
+                    "en": "WING LEAD\n     EDGES\n"
+                },
                 "padding": 4,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "WING LEAD\n     EDGES\n"
-                }
+                "verticalText": false
             },
             "height": 26.232027421149155,
             "locked": false,
@@ -5230,16 +5250,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 5.45,
                 "horizontalAlignment": 4,
                 "labelText": "ВНУТР",
+                "labelTranslations": {
+                    "en": "INNER"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "INNER"
-                }
+                "verticalText": false
             },
             "height": 9.368171021377691,
             "locked": false,
@@ -5264,16 +5284,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 4.57,
                 "horizontalAlignment": 1,
                 "labelText": "АВТ",
+                "labelTranslations": {
+                    "en": "AUTO"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "AUTO"
-                }
+                "verticalText": false
             },
             "height": 7.942992874109393,
             "locked": false,
@@ -5298,16 +5318,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 5.27,
                 "horizontalAlignment": 1,
                 "labelText": "ВНЕШ",
+                "labelTranslations": {
+                    "en": "OUTER"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "OUTER"
-                }
+                "verticalText": false
             },
             "height": 9.11494252873581,
             "locked": false,
@@ -5332,16 +5352,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 4.59,
                 "horizontalAlignment": 4,
                 "labelText": "ВЫПУСК",
+                "labelTranslations": {
+                    "en": "DOWN"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "DOWN"
-                }
+                "verticalText": false
             },
             "height": 8.647519582245366,
             "locked": false,
@@ -5366,16 +5386,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 4.8,
                 "horizontalAlignment": 4,
                 "labelText": "УБОРКА",
+                "labelTranslations": {
+                    "en": "UP"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "UP"
-                }
+                "verticalText": false
             },
             "height": 8.647519582245366,
             "locked": false,
@@ -5400,16 +5420,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 6.48,
                 "horizontalAlignment": 4,
                 "labelText": "ТЯНИ —\nВЛЕВО —\nТЯНИ",
+                "labelTranslations": {
+                    "en": "PULL- TURN\n       TO LEFT\n       - PULL"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "PULL- TURN\n       TO LEFT\n       - PULL"
-                }
+                "verticalText": false
             },
             "height": 21.839721254355425,
             "locked": false,
@@ -5434,16 +5454,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 3.96,
                 "horizontalAlignment": 1,
                 "labelText": "            ГИДР\n         1         2",
+                "labelTranslations": {
+                    "en": "             HYD\n         1         2 \n\n"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 64,
-                "labelTranslations": {
-                    "en": "             HYD\n         1         2 \n\n"
-                }
+                "verticalText": false
             },
             "height": 17.08582209974901,
             "locked": false,
@@ -5468,16 +5488,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 4.75,
                 "horizontalAlignment": 1,
                 "labelText": "ТОРМ\nЛЕВ     ПРАВ",
+                "labelTranslations": {
+                    "en": "   BRAKE \nLH       RH"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "   BRAKE \nLH       RH"
-                }
+                "verticalText": false
             },
             "height": 20.166219839142173,
             "locked": false,
@@ -5502,16 +5522,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 3.97,
                 "horizontalAlignment": 1,
                 "labelText": "ВОЗД",
+                "labelTranslations": {
+                    "en": "AIR"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "AIR"
-                }
+                "verticalText": false
             },
             "height": 7.163538873994639,
             "locked": false,
@@ -5536,16 +5556,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 5.19,
                 "horizontalAlignment": 1,
                 "labelText": "ГИДРОАКК\n\nКОНТР",
+                "labelTranslations": {
+                    "en": "HYD ACC\n\n  CHECK"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "HYD ACC\n\n  CHECK"
-                }
+                "verticalText": false
             },
             "height": 19.63002680965144,
             "locked": true,
@@ -5570,16 +5590,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 7.25,
                 "horizontalAlignment": 1,
                 "labelText": "ГЛАВ ВКЛ",
+                "labelTranslations": {
+                    "en": "M/ARM ON"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "M/ARM ON"
-                }
+                "verticalText": false
             },
             "height": 6.528735632183839,
             "locked": false,
@@ -5604,16 +5624,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 52,
-                "fontFamily": "Arial",
                 "fontSize": 8,
                 "horizontalAlignment": 1,
                 "labelText": "ПУСК\nАВТ",
+                "labelTranslations": {
+                    "en": "   LP\nAUTO"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "   LP\nAUTO"
-                }
+                "verticalText": false
             },
             "height": 21.471264367816104,
             "locked": true,
@@ -5638,16 +5658,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 8,
                 "horizontalAlignment": 1,
                 "labelText": "РУЧ",
+                "labelTranslations": {
+                    "en": "MAN"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "MAN"
-                }
+                "verticalText": false
             },
             "height": 17.448275862068954,
             "locked": false,
@@ -5672,16 +5692,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 3.61,
                 "horizontalAlignment": 1,
                 "labelText": "ВОЗДУХ",
+                "labelTranslations": {
+                    "en": "AIR"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "AIR"
-                }
+                "verticalText": false
             },
             "height": 20.8034557235421,
             "locked": true,
@@ -5706,16 +5726,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 5.48,
                 "horizontalAlignment": 1,
                 "labelText": "ЗЕМЛЯ",
+                "labelTranslations": {
+                    "en": "GROUND"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "GROUND"
-                }
+                "verticalText": false
             },
             "height": 9.356371490280765,
             "locked": true,
@@ -5740,16 +5760,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 7.24,
                 "horizontalAlignment": 1,
                 "labelText": "БЕЗ ТОРМ",
+                "labelTranslations": {
+                    "en": "NON RTRD"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "NON RTRD"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -5774,16 +5794,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 8,
                 "horizontalAlignment": 1,
                 "labelText": "ТОРМ",
+                "labelTranslations": {
+                    "en": "RTRD"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "RTRD"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -5808,16 +5828,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 8,
                 "horizontalAlignment": 1,
                 "labelText": "ВЗВЕД",
+                "labelTranslations": {
+                    "en": "ARMED"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "ARMED"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -5842,16 +5862,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 8,
                 "horizontalAlignment": 1,
                 "labelText": "АВАР\nСБРОС",
+                "labelTranslations": {
+                    "en": "EMERG\n JETT"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "EMERG\n JETT"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -5876,16 +5896,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 6.22,
                 "horizontalAlignment": 1,
                 "labelText": "ПУШКА",
+                "labelTranslations": {
+                    "en": "GUN"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "GUN"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": false,
@@ -5910,16 +5930,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 7.99,
                 "horizontalAlignment": 1,
                 "labelText": "ОТСЕЧКА",
+                "labelTranslations": {
+                    "en": "CUTOFF"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "CUTOFF"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -5944,16 +5964,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 8,
                 "horizontalAlignment": 1,
                 "labelText": "НЕУПР\nПУСК",
+                "labelTranslations": {
+                    "en": " UNGD\nLAUNCH"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": " UNGD\nLAUNCH"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -5978,16 +5998,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 7.99,
                 "horizontalAlignment": 1,
                 "labelText": "РЕЗЕРВ",
+                "labelTranslations": {
+                    "en": "RESERVE"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "RESERVE"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -6012,16 +6032,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 10.5,
                 "horizontalAlignment": 1,
                 "labelText": "БЛОКИ",
+                "labelTranslations": {
+                    "en": "PODS"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "PODS"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -6046,16 +6066,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 6.15,
                 "horizontalAlignment": 1,
                 "labelText": "ПУСТЫЕ",
+                "labelTranslations": {
+                    "en": "EMPTY"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "EMPTY"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -6080,16 +6100,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 7.81,
                 "horizontalAlignment": 1,
                 "labelText": "СБРОС",
+                "labelTranslations": {
+                    "en": "JETT"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "JETT"
-                }
+                "verticalText": false
             },
             "height": 23.7,
             "locked": true,
@@ -6114,16 +6134,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 5.57,
                 "horizontalAlignment": 1,
                 "labelText": "РАБОТА",
+                "labelTranslations": {
+                    "en": "OPERN"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "OPERN"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -6148,16 +6168,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 5.69,
                 "horizontalAlignment": 1,
                 "labelText": "РЕЗЕРВ",
+                "labelTranslations": {
+                    "en": "STABY"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "STABY"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -6182,16 +6202,16 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontFamily": "Arial",
                 "fontSize": 3.15,
                 "horizontalAlignment": 1,
                 "labelText": "ПРЕДОХР",
+                "labelTranslations": {
+                    "en": "SAFE"
+                },
                 "padding": 0,
                 "textColor": "#ffffff",
                 "verticalAlignment": 128,
-                "labelTranslations": {
-                    "en": "SAFE"
-                }
+                "verticalText": false
             },
             "height": 27.714902807775445,
             "locked": true,
@@ -6242,7 +6262,9 @@
             "componentPath": "elements/Controls/simple/Tumblers/2Position/UniversalToggleSwitch/UniversalToggleSwitch.qml",
             "customProperties": {
                 "appearance": "redTip",
-                "value": 1
+                "tipColor": "default",
+                "value": 1,
+                "valuePropertyName": "value"
             },
             "height": 34.16666666666667,
             "locked": false,
@@ -6262,7 +6284,9 @@
             "componentPath": "elements/Controls/simple/Tumblers/2Position/UniversalToggleSwitch/UniversalToggleSwitch.qml",
             "customProperties": {
                 "appearance": "su30Ring",
-                "value": 1
+                "tipColor": "default",
+                "value": 1,
+                "valuePropertyName": "value"
             },
             "height": 33.977366255143956,
             "locked": true,
@@ -6336,8 +6360,10 @@
             "componentPath": "elements/Controls/simple/Buttons/RoundButton/RoundButton.qml",
             "customProperties": {
                 "appearance": "silver",
-                "valuePropertyName": "oN",
-                "oN": 0
+                "fontSize": 18,
+                "labelText": "",
+                "oN": 0,
+                "valuePropertyName": "oN"
             },
             "height": 19.57894736842104,
             "locked": false,
@@ -6357,8 +6383,10 @@
             "componentPath": "elements/Controls/simple/Buttons/RoundButton/RoundButton.qml",
             "customProperties": {
                 "appearance": "silver",
-                "valuePropertyName": "oN",
-                "oN": 0
+                "fontSize": 18,
+                "labelText": "",
+                "oN": 0,
+                "valuePropertyName": "oN"
             },
             "height": 17.310344827586164,
             "locked": true,
@@ -6378,8 +6406,10 @@
             "componentPath": "elements/Controls/simple/Buttons/RoundButton/RoundButton.qml",
             "customProperties": {
                 "appearance": "silver",
-                "valuePropertyName": "oN",
-                "oN": 0
+                "fontSize": 18,
+                "labelText": "",
+                "oN": 0,
+                "valuePropertyName": "oN"
             },
             "height": 11.08447937131632,
             "locked": true,

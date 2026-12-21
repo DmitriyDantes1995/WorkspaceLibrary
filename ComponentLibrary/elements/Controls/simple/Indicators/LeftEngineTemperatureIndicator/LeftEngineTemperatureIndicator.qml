@@ -113,17 +113,17 @@ BaseSceneComponent {
                 id: bigNeedleImage
                 objectName: "leftTemperatureLargeNeedleImage"
                 source: Qt.resolvedUrl("Strelka_bloshaya_pribor_001.svg")
-                width: 35.1
-                height: 192.7
-                x: -17.55
-                y: -96.35
+                width: 35.1 * root.backgroundScale
+                height: 192.7 * root.backgroundScale
+                x: -width / 2
+                y: -height / 2
                 smooth: true
                 fillMode: Image.PreserveAspectFit
 
                 Item {
                     objectName: "leftTemperatureLargeNeedleAxis"
-                    x: 17.55
-                    y: 96.35
+                    x: parent.width / 2
+                    y: parent.height / 2
                     width: 0
                     height: 0
                 }
@@ -148,10 +148,10 @@ BaseSceneComponent {
                 objectName: "leftTemperatureSmallNeedleImage"
 
                 source: Qt.resolvedUrl("Strelka_malaya_pribor_001.svg")
-                width: 10.8
-                height: 57.8
-                x: -5.4
-                y: -28.9
+                width: 10.8 * root.backgroundScale
+                height: 57.8 * root.backgroundScale
+                x: -width / 2
+                y: -height / 2
 
                 smooth: true
                 antialiasing: true
@@ -159,8 +159,8 @@ BaseSceneComponent {
 
                 Item {
                     objectName: "leftTemperatureSmallNeedleAxis"
-                    x: 5.4
-                    y: 28.9
+                    x: parent.width / 2
+                    y: parent.height / 2
                     width: 0
                     height: 0
                 }

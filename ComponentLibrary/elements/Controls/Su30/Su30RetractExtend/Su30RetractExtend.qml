@@ -8,8 +8,10 @@ ControlState {
     componentPath: "elements/Controls/Su30/Su30RetractExtend/Su30RetractExtend.qml"
     previewSource: "preview.png"
     width: 90; height: 300
+    // ModelKab reports AUTO as 2, between the two mechanical end stops.
+    maximumValue: 2
     propertySchema: ({value: {displayName:"Position", type:"enum", bindable:true, access:"readWrite",
-        values:[{label:"УБР",value:0},{label:"ВЫП",value:1}]}})
+        values:[{label:"УБР",value:0},{label:"ВЫП",value:1},{label:"АВТ",value:2}]}})
     Item {
         id: visual
         width:90; height:300
@@ -36,7 +38,7 @@ ControlState {
         }
         Rectangle {
             objectName:"movingGrip"
-            x:17; y:root.currentState === 0 ? 57 : 166; width:54; height:76
+            x:17; y:root.currentState === 0 ? 57 : root.currentState === 1 ? 166 : 111.5; width:54; height:76
             color:"#bbcecb"; border.color:"#7f9694"; radius:2
             gradient:Gradient {
                 GradientStop {position:0; color:"#d8e7e2"}
@@ -44,6 +46,14 @@ ControlState {
                 GradientStop {position:1; color:"#d1e0da"}
             }
             Repeater {model:9; Rectangle {x:2; y:5+index*8; width:50; height:1; color:"#829b99"}}
+            Text {
+                anchors.centerIn: parent
+                visible: root.currentState === 2
+                text: /^en/i.test(Qt.uiLanguage) ? "AUTO" : "АВТ"
+                font.pixelSize: 16
+                font.bold: true
+                color: "#102526"
+            }
         }
     }
     MouseArea {
@@ -57,7 +67,9 @@ ControlState {
             if(pressed && Math.abs(mouse.y-pressY)>8) dragged=true
         }
         onReleased:function(mouse){
-            root.commitFromUser(dragged ? (mouse.y < root.height/2 ? 0 : 1) : 1-root.currentState)
+            // Drag to the upper, centre (AUTO) or lower detent.
+            root.commitFromUser(dragged ? (mouse.y < root.height/3 ? 0 : mouse.y > root.height*2/3 ? 1 : 2)
+                                        : (root.currentState === 0 ? 1 : root.currentState === 1 ? 2 : 0))
         }
         onWheel:function(wheel){if(wheel.angleDelta.y)root.commitFromUser(wheel.angleDelta.y>0?0:1)}
     }
