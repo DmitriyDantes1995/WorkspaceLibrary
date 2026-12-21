@@ -27,7 +27,7 @@ var profiles = {
         angles: [-30, 0, 30, 60],
         artwork: "_parts/_art/tksModeOriginal/"
     },
-    literaRls: { labels: range(0, 5), start: -120, end: 120, handle: "bar" },
+    literaRls: { labels: range(0, 5), start: -120, end: 120, handle: "bar", scaleArtworkRatio: 0.77 },
     litera27: { labels: range(0, 9), start: -150, end: 150, handle: "bar" },
     radarProgram: { labels: range(0, 4), start: -100, end: 100, handle: "bar" },
     radarRangeMode: { labels: ["ОТКЛ", "КАБР", "ГРУППА", "ОДИН"], start: -90, end: 90, handle: "bar" },
@@ -48,7 +48,9 @@ var profiles = {
     },
     highCode: { labels: ["III-2", "III-1", "II", "I"], start: 65, end: -65, handle: "diamond" },
     pn187Program: { labels: ["ПРОГР", "НАВ", "ПОС", "ВСТР", "ИЗМ-РЕТР", "РЕТР", "ИЗМ"], start: -130, end: 130, handle: "arrow" },
-    pn184Channels: { labels: ["1", "2", "3", "4", "5", "6", "7", "8", "ППН"], start: -140, end: 140, handle: "arrow" },
+    // Axis at the intersection of the radial marks in the finished CAD scale.
+    pn184Channels: { labels: ["1", "2", "3", "4", "5", "6", "7", "8", "ППН"],
+        start: -140, end: 140, handle: "arrow", scaleAxis: [0.562880, 0.494342] },
     warningMode: { labels: range(1, 9), start: -135, end: 135, handle: "paddle" },
     heater: { labels: ["ОТКЛ", "30%", "100%", "ПРОБЛ", "60%"], angles: [0, 45, 135, 180, 90], handle: "arrow" },
     voltageTest: {

@@ -1,5 +1,7 @@
 import QtQuick 2.15
+import common_qml 1.0
 import "../_parts/MechanicalCounter" as Parts
+import "_parts" as PressureParts
 
 // 1RightBort.swf, pressure_mc, pdz, pdz.lmp_pressearth13.
 Parts.RollingCounter {
@@ -8,12 +10,15 @@ Parts.RollingCounter {
     my_subtype: "Su30KNRightPressure"
     property string appearance: "pressure"
     readonly property bool magneto: appearance === "magneto"
+    readonly property bool housed: appearance === "housedPressure"
     readonly property var catalogVariantProperties: ["appearance"]
 
-    implicitWidth: magneto ? 28.950836 : 23.59253
-    implicitHeight: magneto ? 42.97115 : 53.083192
+    implicitWidth: magneto ? 28.950836 : housed ? 51.4 : 23.59253
+    implicitHeight: magneto ? 42.97115 : housed ? 108.2 : 53.083192
     artworkDirectory: Qt.resolvedUrl(magneto ? "../Su30KNRightMagneto/" : "./")
-    previewSource: magneto ? "../Su30KNRightMagneto/preview.svg" : "preview.svg"
+    previewSource: magneto ? "../Su30KNRightMagneto/preview.svg" : housed ? "" : "preview.svg"
+    counterArea: housed ? Qt.rect(0.175, 0.392, 0.65, 0.37) : Qt.rect(0, 0, 1, 1)
+    counterArtwork: housed ? housedArtwork : null
     operatingMinimum: magneto ? 0 : 6600
     maximumValue: magneto ? 9999 : 8000
     value: magneto ? 3502 : 8000
@@ -27,11 +32,27 @@ Parts.RollingCounter {
     wheelTravel: magneto ? [-0.53821145, -7.3858383e-05] : [-0.5873422, 0]
     testArea: magneto ? [0, 0, 1, 1] : [0, 0.16200825, 1, 0.83799175]
 
+    AdaptiveSvgImage {
+        anchors.fill: parent
+        z: -1
+        visible: root.housed
+        source: visible ? Qt.resolvedUrl("housing.svg") : ""
+    }
+
+    Component {
+        id: housedArtwork
+        PressureParts.PressureDrumFace {
+            wholeDrums: Math.floor(root.displayValue / 100)
+            rollingDrum: root.rollingDigit
+        }
+    }
+
     customProperties: ({ appearance: root.appearance, value: root.value })
     propertySchema: Object.assign({}, counterPropertySchema, {
         appearance: {displayName: qsTr("Appearance"), type: "enum", bindable: false,
             values: [
                 {label: "Pressure counter", value: "pressure", previewSource: "preview.svg"},
+                {label: "Housed pressure counter", value: "housedPressure"},
                 {label: "Magneto counter", value: "magneto",
                     previewSource: "../Su30KNRightMagneto/preview.svg"}
             ]}

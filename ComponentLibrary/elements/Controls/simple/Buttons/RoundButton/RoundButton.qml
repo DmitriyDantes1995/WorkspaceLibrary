@@ -8,6 +8,7 @@ MomentaryButton {
     id: root
     my_type: "RoundButton"
     my_subtype: my_type
+    substrateHint: ({shape: "circle", cx: 0.5, cy: 0.5, r: 0.48})
     property string appearance: "labelled"
     readonly property var catalogVariantProperties: ["appearance"]
     readonly property var look: Looks.entries[appearance]

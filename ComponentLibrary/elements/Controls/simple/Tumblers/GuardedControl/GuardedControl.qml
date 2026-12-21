@@ -35,10 +35,12 @@ ControlState {
     readonly property bool supportsCoverText: marking === "standard" && look.legend?.editable === true
     readonly property bool supportsCoverTextLayout: supportsCoverText || hasPresetLegend
     readonly property string legacyCoverText: coverTranslations.ru || coverTranslations.en || ""
+    readonly property string presetCoverText: look.legend?.keys?.includes(coverLegendKey)
+        ? Translations.legend(coverLegendKey, Qt.uiLanguage) : ""
     readonly property string coverLegendText: supportsCoverText
-        ? (coverText ?? Translations.forLanguage(coverTranslations, Qt.uiLanguage, legacyCoverText))
-        : (look.legend?.keys?.includes(coverLegendKey)
-           ? Translations.legend(coverLegendKey, Qt.uiLanguage) : "")
+        ? (coverText ?? Translations.forLanguage(coverTranslations, Qt.uiLanguage,
+                                                 legacyCoverText || presetCoverText))
+        : presetCoverText
     readonly property bool hasFireButton: !!look.fire
     readonly property string catalogSection: look.button ? "coveredButtons" : "covered"
     readonly property int catalogPositions: stateCount
@@ -98,7 +100,7 @@ ControlState {
         coverText: { displayName: "Cover text", type: "string", bindable: false, order: 1,
             group: "Надпись на крышке",
             multiline: true,
-            editorValue: root.coverText ?? root.legacyCoverText,
+            editorValue: root.coverLegendText,
             visibleWhen: { property: "supportsCoverText", equals: true } },
         coverTranslations: { hidden: true, bindable: false },
         coverTextFontSize: { displayName: "Cover font size (0 = auto)", type: "number", bindable: false,

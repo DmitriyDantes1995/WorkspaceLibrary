@@ -19,6 +19,8 @@ MomentaryButton {
     property real markingHeight: 18
     property bool showDivider: false
     property bool markingsVisible: true
+    property string markingArrangement: ""
+    property bool keepEmptyMarkingTranslation: false
 
     property string labelTop: ""
     property var labelTopTranslations: ({})
@@ -39,6 +41,18 @@ MomentaryButton {
     property int markingRotation: 0
     property bool showOutline: false
     property color outlineColor: "#e7bf42"
+    readonly property alias markingSurface: marking
+
+    function markingLegend(field) {
+        return ({labelTop: topText, labelBottom: bottomText, labelBottomRight: bottomRight})[field] ?? null
+    }
+
+    function markingText(translations, source) {
+        const locale = Qt.uiLanguage.toLowerCase().split(/[-_]/)[0]
+        if (keepEmptyMarkingTranslation && translations?.[locale] === "")
+            return ""
+        return Translations.forLanguage(translations, Qt.uiLanguage, source)
+    }
 
     customProperties: standardProperties
     propertySchema: standardPropertySchema
@@ -147,10 +161,14 @@ MomentaryButton {
 
             Item {
                 id: marking
-                readonly property bool hasUpperRow: topText.visible || arrow.visible
-                readonly property bool hasLowerRow: bottomText.visible || bottomRight.visible
-                readonly property bool singleText: !arrow.visible && !bottomRight.visible
-                                                   && hasUpperRow !== hasLowerRow
+                readonly property bool usesLayout: root.markingArrangement !== ""
+                readonly property bool splitLowerRow: usesLayout
+                    ? root.markingArrangement === "topBottomCorner" : bottomRight.visible
+                readonly property bool hasUpperRow: usesLayout || topText.visible || arrow.visible
+                readonly property bool hasLowerRow: usesLayout ? root.markingArrangement !== "single"
+                                                               : bottomText.visible || bottomRight.visible
+                readonly property bool singleText: usesLayout ? !hasLowerRow && !arrow.visible
+                    : !arrow.visible && !bottomRight.visible && hasUpperRow !== hasLowerRow
                 readonly property int topLines: topText.text.split("\n").length
                 readonly property int bottomLines: Math.max(bottomText.text.split("\n").length,
                                                             bottomRight.text.split("\n").length)
@@ -161,6 +179,17 @@ MomentaryButton {
                 width: singleText ? root.singleTextWidth : root.markingWidth
                 height: root.markingHeight
                 rotation: root.markingRotation
+
+                function sectorRect(field, layout) {
+                    if (layout === "single")
+                        return Qt.rect(0, 0, root.singleTextWidth, height)
+                    const split = layout === "topBottomCorner"
+                    if (field === "labelTop")
+                        return Qt.rect(0, 0, root.markingWidth, topRowHeight)
+                    const rowWidth = split ? root.markingWidth / 2 : root.markingWidth
+                    return Qt.rect(field === "labelBottomRight" ? rowWidth : 0,
+                                   topRowHeight, rowWidth, height - topRowHeight)
+                }
 
                 function offsetInButtonAxes(x, y) {
                     // Undo the text rotation so X and Y still follow the button face.
@@ -177,7 +206,7 @@ MomentaryButton {
                     height: marking.hasLowerRow ? marking.topRowHeight : (singleLine ? 13 : 9)
                     y: marking.hasLowerRow ? 0 : (marking.height - height) / 2
                     width: marking.width - (arrow.visible ? arrow.width + 3 : 0)
-                    text: Translations.forLanguage(root.labelTopTranslations, Qt.uiLanguage, root.labelTop)
+                    text: root.markingText(root.labelTopTranslations, root.labelTop)
                     customFontSize: root.labelTopFontSize
                     positionOffset: marking.offsetInButtonAxes(root.labelTopOffsetX, root.labelTopOffsetY)
                 }
@@ -185,6 +214,7 @@ MomentaryButton {
                 Shape {
                     id: arrow
                     visible: root.arrowDirection !== 0
+                    objectName: "buttonLegacyArrow"
                     x: topText.visible ? marking.width - width - 2 : (marking.width - width) / 2
                     y: topText.y + (topText.height - height) / 2
                     width: 8
@@ -206,8 +236,8 @@ MomentaryButton {
                     height: marking.hasUpperRow ? marking.height - marking.topRowHeight
                                                 : (singleLine ? 13 : marking.height)
                     y: marking.hasUpperRow ? marking.topRowHeight : (marking.height - height) / 2
-                    width: bottomRight.visible ? marking.width / 2 : marking.width
-                    text: Translations.forLanguage(root.labelBottomTranslations, Qt.uiLanguage, root.labelBottom)
+                    width: marking.splitLowerRow ? marking.width / 2 : marking.width
+                    text: root.markingText(root.labelBottomTranslations, root.labelBottom)
                     customFontSize: root.labelBottomFontSize
                     positionOffset: marking.offsetInButtonAxes(root.labelBottomOffsetX, root.labelBottomOffsetY)
                 }
@@ -219,26 +249,39 @@ MomentaryButton {
                     y: bottomText.y
                     width: marking.width / 2
                     height: bottomText.height
-                    text: Translations.forLanguage(root.labelBottomRightTranslations, Qt.uiLanguage, root.labelBottomRight)
+                    text: root.markingText(root.labelBottomRightTranslations, root.labelBottomRight)
                     customFontSize: root.labelBottomRightFontSize
                     positionOffset: marking.offsetInButtonAxes(root.labelBottomRightOffsetX, root.labelBottomRightOffsetY)
                 }
 
-                Rectangle {
+                Shape {
+                    objectName: "buttonHorizontalDivider"
+                    anchors.fill: parent
                     visible: root.showDivider && marking.hasUpperRow && marking.hasLowerRow
-                    y: marking.topRowHeight - height / 2
-                    width: marking.width
-                    height: 0.7
-                    color: "#f3f0e8"
+                    antialiasing: true
+                    ShapePath {
+                        strokeWidth: 1.15
+                        strokeColor: "#f3f0e8"
+                        fillColor: "transparent"
+                        startX: 0
+                        startY: marking.topRowHeight
+                        PathLine { x: marking.width; y: marking.topRowHeight }
+                    }
                 }
 
-                Rectangle {
-                    visible: root.showDivider && bottomRight.visible
-                    x: marking.width / 2 - width / 2
-                    y: bottomText.y
-                    width: 0.7
-                    height: bottomText.height
-                    color: "#f3f0e8"
+                Shape {
+                    objectName: "buttonVerticalDivider"
+                    anchors.fill: parent
+                    visible: root.showDivider && marking.splitLowerRow
+                    antialiasing: true
+                    ShapePath {
+                        strokeWidth: 1.15
+                        strokeColor: "#f3f0e8"
+                        fillColor: "transparent"
+                        startX: marking.width / 2
+                        startY: bottomText.y
+                        PathLine { x: marking.width / 2; y: bottomText.y + bottomText.height }
+                    }
                 }
             }
         }

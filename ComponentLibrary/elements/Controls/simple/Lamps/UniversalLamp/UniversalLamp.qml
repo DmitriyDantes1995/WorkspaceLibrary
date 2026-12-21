@@ -8,6 +8,7 @@ Indicator {
 
     my_type: "UniversalLamp"
     my_subtype: my_type
+    substrateHint: style.window.roundness === 0.5 ? ({shape: "circle", cx: 0.5, cy: 0.5, r: 0.48}) : null
     implicitWidth: lens.width
     implicitHeight: lens.height
     previewSource: lens.on
@@ -26,11 +27,24 @@ Indicator {
     readonly property bool usesOnChannel: valuePropertyName === "oN"
     readonly property var style: Looks.entries[appearance] || Looks.entries.round
     readonly property var lens: lensFor(style, lampColor)
-    readonly property bool hasColorChoices: !customStates && Object.keys(style.colors).length > 1
+    readonly property var standardColors: Object.keys(style.colors).map(function(key) {
+        const entry = style.colors[key]
+        return { label: entry.label, value: key, swatch: entry.swatch,
+                 secondSwatch: entry.secondSwatch,
+                 previewSource: Qt.resolvedUrl(entry.on) }
+    })
+    readonly property var quickColors: Object.keys(Looks.quickColors).map(key =>
+        Object.assign({ value: key }, Looks.quickColors[key]))
     readonly property bool illuminated: value === 1
+    readonly property string currentText: illuminated ? onText : offText
+    readonly property bool drawTintedLens: customStates || currentText.length > 0
+                                           || (!style.colors[lampColor] && !!Looks.quickColors[lampColor])
+    readonly property color lensTint: customStates ? onColor
+        : ((illuminated ? lens.secondSwatch : undefined) ?? Looks.quickColors[lampColor]?.swatch
+           ?? lens.swatch ?? onColor)
 
     onStyleChanged: {
-        if (!style.colors[lampColor])
+        if (!style.colors[lampColor] && !Looks.quickColors[lampColor])
             lampColor = style.defaultColor
     }
 
@@ -47,38 +61,50 @@ Indicator {
         [root.valuePropertyName]: root.value
     })
     propertySchema: ({
-        appearance: { displayName: qsTr("Appearance"), type: "enum", bindable: false, order: 0,
+        appearance: { displayName: qsTr("Appearance"), type: "enum", bindable: false, order: 0, showInEditor: true,
             values: Object.keys(Looks.entries).map(function(key) {
                 const entry = Looks.entries[key]
                 return { label: entry.label, value: key,
                          previewSource: Qt.resolvedUrl(root.lensFor(entry, root.lampColor).on) }
             }) },
         lampColor: { displayName: qsTr("Color"), type: "enum", bindable: false, order: 1,
-            visibleWhen: { property: "hasColorChoices", equals: true },
-            values: Object.keys(root.style.colors).map(function(key) {
-                const entry = root.style.colors[key]
-                return { label: entry.label, value: key, previewSource: Qt.resolvedUrl(entry.on) }
-            }) },
-        customStates: { displayName: qsTr("Custom states"), type: "bool", bindable: false, order: 2 },
-        offColor: { displayName: qsTr("Off color"), type: "color", bindable: false, order: 3,
+            showInEditor: true, editor: "swatches",
+            editorValue: root.customStates ? "@custom" : root.lampColor,
+            editorSet: function(choice) { return root.selectColorInEditor(choice) },
+            catalogValues: root.standardColors,
+            values: root.quickColors.concat([{ label: "Custom", value: "@custom",
+                                               multicolor: true, pickerProperty: "onColor" }]) },
+        customStates: { type: "bool", bindable: false, hidden: true },
+        offColor: { type: "color", bindable: false, hidden: true },
+        offText: { displayName: "Text when off", type: "string", bindable: false, order: 4 },
+        onColor: { displayName: "Light color", type: "color", bindable: false, order: 3,
+            hint: "When off, the lamp uses a darker shade of this color.",
             visibleWhen: { property: "customStates", equals: true } },
-        offText: { displayName: qsTr("Off text"), type: "string", bindable: false, order: 4,
-            visibleWhen: { property: "customStates", equals: true } },
-        onColor: { displayName: qsTr("On color"), type: "color", bindable: false, order: 5,
-            visibleWhen: { property: "customStates", equals: true } },
-        onText: { displayName: qsTr("On text"), type: "string", bindable: false, order: 6,
-            visibleWhen: { property: "customStates", equals: true } },
+        onText: { displayName: "Text when on", type: "string", bindable: false, order: 5 },
         [root.valuePropertyName]: {
             displayName: qsTr("Illuminated"), type: "enum", bindable: true,
-            access: root.usesOnChannel ? "readWrite" : "readOnly", order: 7, min: 0, max: 1,
-            values: [{ label: qsTr("Off"), value: 0 }, { label: qsTr("On"), value: 1 }]
+            // The editor can set the initial value; the viewer keeps its binding access.
+            access: !root.runtimeMode || root.usesOnChannel ? "readWrite" : "readOnly",
+            order: 7, min: 0, max: 1,
+            values: [{ label: "OFF", value: 0 }, { label: "ON", value: 1 }]
         },
-        testMode: { displayName: qsTr("Test mode"), type: "bool", bindable: false, order: 8 },
+        testMode: { type: "bool", bindable: false, hidden: true },
         valuePropertyName: { hidden: true, bindable: false }
     })
 
     function lensFor(entry, color) {
         return entry.colors[color] || entry.colors[entry.defaultColor]
+    }
+
+    function selectColorInEditor(choice) {
+        const custom = choice === "@custom"
+        if ((!custom && !style.colors[choice] && !Looks.quickColors[choice])
+                || (customStates === custom && (custom || lampColor === choice)))
+            return false
+        if (!custom)
+            lampColor = choice
+        customStates = custom
+        return true
     }
 
     function normalized(next) {
@@ -92,7 +118,7 @@ Indicator {
     AdaptiveSvgImage {
         id: artwork
         anchors.fill: parent
-        source: Qt.resolvedUrl(root.illuminated && !root.customStates ? root.lens.on : root.lens.off)
+        source: Qt.resolvedUrl(root.illuminated && !root.drawTintedLens ? root.lens.on : root.lens.off)
         fillMode: root.lens.fit ? Image.PreserveAspectFit : Image.Stretch
     }
 
@@ -100,13 +126,49 @@ Indicator {
         anchors.centerIn: artwork
         width: artwork.paintedWidth
         height: artwork.paintedHeight
-        active: root.customStates
+        active: root.drawTintedLens
         sourceComponent: Item {
             id: face
             readonly property var opening: root.style.window
             readonly property real windowWidth: width * opening.width
             readonly property real windowHeight: height * opening.height
             readonly property real textInset: Math.min(windowWidth, windowHeight) * 0.14
+
+            Shape {
+                id: halo
+                readonly property real radius: Math.max(face.windowWidth, face.windowHeight)
+                anchors.centerIn: faceWindow
+                width: radius * 2
+                height: width
+                visible: root.illuminated && width > 0 && height > 0
+                antialiasing: true
+                transform: Scale {
+                    origin.x: halo.radius
+                    origin.y: halo.radius
+                    xScale: halo.radius ? face.windowWidth / halo.radius : 1
+                    yScale: halo.radius ? face.windowHeight / halo.radius : 1
+                }
+
+                ShapePath {
+                    strokeWidth: -1
+                    fillGradient: RadialGradient {
+                        centerX: halo.radius
+                        centerY: halo.radius
+                        focalX: centerX
+                        focalY: centerY
+                        centerRadius: halo.radius
+                        GradientStop { position: 0.44; color: Qt.alpha(root.lensTint, root.lensTint.a * 0.4) }
+                        GradientStop { position: 1; color: Qt.alpha(root.lensTint, 0) }
+                    }
+                    PathAngleArc {
+                        centerX: halo.radius
+                        centerY: halo.radius
+                        radiusX: halo.radius
+                        radiusY: halo.radius
+                        sweepAngle: 360
+                    }
+                }
+            }
 
             Shape {
                 id: faceWindow
@@ -121,7 +183,7 @@ Indicator {
                 readonly property real corner: Math.min(width, height) * face.opening.roundness
                 readonly property real radiusX: oval ? width / 2 : corner
                 readonly property real radiusY: oval ? height / 2 : corner
-                readonly property color tint: root.illuminated ? root.onColor : root.offColor
+                readonly property color tint: root.illuminated ? root.lensTint : Qt.darker(root.lensTint, 2.2)
                 readonly property color backing: "#181a1c"
 
                 ShapePath {
@@ -133,6 +195,23 @@ Indicator {
                         faceWindow.tint.r * faceWindow.tint.a + faceWindow.backing.r * (1 - faceWindow.tint.a),
                         faceWindow.tint.g * faceWindow.tint.a + faceWindow.backing.g * (1 - faceWindow.tint.a),
                         faceWindow.tint.b * faceWindow.tint.a + faceWindow.backing.b * (1 - faceWindow.tint.a), 1)
+                    readonly property color highlight: root.illuminated
+                        ? Qt.tint(fillColor, "#ddffffff") : Qt.lighter(fillColor, 1.15)
+                    fillGradient: RadialGradient {
+                        centerX: faceWindow.width * 0.5
+                        centerY: faceWindow.height * 0.5
+                        centerRadius: Math.max(faceWindow.width, faceWindow.height) * 0.5
+                        focalX: centerX
+                        focalY: centerY
+                        GradientStop {
+                            position: 0
+                            color: surface.highlight
+                        }
+                        GradientStop {
+                            position: 1
+                            color: root.illuminated ? surface.fillColor : Qt.darker(surface.fillColor, 1.6)
+                        }
+                    }
                     PathSvg {
                         path: {
                             const w = faceWindow.width
@@ -158,7 +237,7 @@ Indicator {
                 y: face.height * face.opening.y + face.textInset
                 width: face.windowWidth - 2 * face.textInset
                 height: face.windowHeight - 2 * face.textInset
-                text: root.illuminated ? root.onText : root.offText
+                text: root.currentText
                 textFormat: Text.PlainText
                 visible: width >= 4 && height >= 4 && text.length > 0
                 color: contrastingText()
@@ -173,7 +252,8 @@ Indicator {
                 clip: true
 
                 function contrastingText() {
-                    const fill = surface.fillColor
+                    const fill = root.illuminated
+                        ? Qt.tint(surface.fillColor, "#70ffffff") : surface.fillColor
                     return 0.2126 * linear(fill.r) + 0.7152 * linear(fill.g) + 0.0722 * linear(fill.b) > 0.179
                         ? "#000000" : "#ffffff"
                 }

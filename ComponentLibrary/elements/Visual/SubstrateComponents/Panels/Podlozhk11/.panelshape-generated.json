@@ -1,0 +1,42 @@
+{
+    "assets": [
+        "Podlozhk11.qml",
+        "panel.svg"
+    ],
+    "closed": true,
+    "component": "Podlozhk11.qml",
+    "componentHeight": 142,
+    "componentWidth": 67,
+    "fillColor": "#000000",
+    "formatVersion": 2,
+    "holes": [
+    ],
+    "kind": "PanelShapeEditorPlate",
+    "originX": 603.4282625572982,
+    "originY": 349.56048131303805,
+    "points": [
+        {
+            "cornerRadius": 0,
+            "x": 603.4282625572982,
+            "y": 349.56048131303805
+        },
+        {
+            "cornerRadius": 0,
+            "x": 669.6418232907054,
+            "y": 349.8132048272878
+        },
+        {
+            "cornerRadius": 0,
+            "x": 670.1472703192045,
+            "y": 491.33837280708906
+        },
+        {
+            "cornerRadius": 0,
+            "x": 604.1864331000472,
+            "y": 491.08564929283943
+        }
+    ],
+    "sceneLayer": "background",
+    "strokeColor": "#000000",
+    "version": 3
+}

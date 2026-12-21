@@ -7,6 +7,7 @@ Indicator {
     my_subtype: "Su30RoundLamp"
     implicitWidth: 24
     implicitHeight: 24
+    substrateHint: ({shape: "circle", cx: 0.5, cy: 0.5, r: 0.49})
     previewSource: "preview.svg"
     property color onColor: "#72ffd1"
     property color offColor: "#345650"

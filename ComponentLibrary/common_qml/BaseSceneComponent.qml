@@ -13,6 +13,7 @@ Item {
     property string previewSource: ""
     property var customProperties: ({})
     property var propertySchema: ({})
+    property var substrateHint: null
 
     // Scene stacking contract. userZ is the value edited and serialized by
     // scene hosts; z is the deterministic visual value used by Qt Quick.

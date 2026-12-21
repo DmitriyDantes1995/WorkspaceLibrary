@@ -15,6 +15,12 @@ RotaryDiscrete {
     implicitHeight: designHeight
     readonly property string catalogLabel: qsTr("Selector")
     readonly property string catalogSection: "scaled"
+    substrateHint: width > 0 && height > 0 ? ({
+        shape: "circle", cx: selectorFace.centerX / width, cy: selectorFace.centerY / height,
+        // The channel scale drawing reaches 0.37 of its side from the axis.
+        r: profile === "pn184Channels" ? 0.37 : undefined
+    }) : null
+    function substrateLegendItems() { return selectorFace.legendItems() }
 
     property string profile: "radarMode"
     property string handleStyle: "auto"
@@ -190,21 +196,30 @@ RotaryDiscrete {
         readonly property string cadScale: definition?.cadScale || ""
         readonly property string scaleArtwork: definition?.scaleSource || cadScale
                                                || (definition?.artwork ? definition.artwork + "scale.svg" : "")
+        readonly property real scaleArtworkRatio: definition?.scaleArtworkRatio ?? 1
         readonly property var layout: definition?.layout
         readonly property real layoutScale: layout ? Math.min(width / layout.width, height / layout.height) : 1
-        readonly property real centerX: layout ? width / 2 + (layout.centerX - layout.width / 2) * layoutScale : width / 2
-        readonly property real centerY: layout ? height / 2 + (layout.centerY - layout.height / 2) * layoutScale : height / 2
+        readonly property var scaleAxis: definition?.scaleAxis
+        readonly property real centerX: layout ? width / 2 + (layout.centerX - layout.width / 2) * layoutScale
+            : width / 2 + (scaleAxis ? (scaleAxis[0] - 0.5) * background.paintedWidth : 0)
+        readonly property real centerY: layout ? height / 2 + (layout.centerY - layout.height / 2) * layoutScale
+            : height / 2 + (scaleAxis ? (scaleAxis[1] - 0.5) * background.paintedHeight : 0)
         readonly property real defaultHandleSize: grip.definition.size * (layout ? layoutScale : autoHandleScale)
         readonly property real effectiveHandleSize: handleSize > 0 ? handleSize : defaultHandleSize
+        function legendItems() {
+            return Array.from({length: scaleLegends.count}, (_, index) => scaleLegends.itemAt(index))
+                .filter(item => item && item.visible)
+        }
 
         AdaptiveSvgImage {
             id: background
             anchors.centerIn: parent
             objectName: "selectorScale"
-            width: face.layout ? face.layout.width * face.layoutScale
-                               : face.cadScale ? face.width : Math.min(face.width, face.height)
-            height: face.layout ? face.layout.height * face.layoutScale
-                                : face.cadScale ? face.height : width
+            width: (face.layout ? face.layout.width * face.layoutScale
+                               : face.cadScale ? face.width : Math.min(face.width, face.height))
+                   * face.scaleArtworkRatio
+            height: face.layout ? face.layout.height * face.layoutScale * face.scaleArtworkRatio
+                                : face.cadScale ? face.height * face.scaleArtworkRatio : width
             visible: !!face.scaleArtwork
             source: visible ? Qt.resolvedUrl(face.scaleArtwork) : ""
             fillMode: Image.PreserveAspectFit
@@ -217,6 +232,7 @@ RotaryDiscrete {
             height: background.paintedHeight
 
             Repeater {
+                id: scaleLegends
                 model: face.definition?.scaleLegends || []
 
                 CockpitLegend {

@@ -7,6 +7,7 @@ BaseSceneComponent {
 
     property string labelText: "TEXT"
     property var labelTranslations: ({})
+    property string englishFallback: ""
     property bool verticalText: false
     property real fontSize: 18
     readonly property string fontFamily: "Arial"
@@ -32,7 +33,21 @@ BaseSceneComponent {
     readonly property int glyphFontSize: 64
     readonly property var textEditor: label
     readonly property rect textInkBounds: measureText(label.text, glyphMetrics.font)
-    readonly property real textScale: effectiveFontSize / glyphFontSize
+    readonly property string englishText: String(labelTranslations?.en ?? "").trim()
+        ? labelTranslations.en : englishFallback
+    readonly property bool fitEnglish: !editing && englishText.length > 0
+        && Qt.uiLanguage.toLowerCase().split(/[-_]/)[0] === "en"
+    readonly property real textInset: padding + (fitEnglish
+        ? Math.max(0, Math.min(1.5, (width - 2 * padding) / 10, (height - 2 * padding) / 10))
+        : 0)
+    readonly property real textScale: {
+        const nominal = effectiveFontSize / glyphFontSize
+        if (!fitEnglish)
+            return nominal
+        return Math.min(nominal,
+                        textViewport.width / Math.max(1, textInkBounds.width),
+                        textViewport.height / Math.max(1, textInkBounds.height))
+    }
 
     // Measure ink relative to the first baseline, including accents and bearings.
     // The font argument keeps the binding current when the font family changes.
@@ -210,10 +225,10 @@ BaseSceneComponent {
     Item {
         id: textViewport
         objectName: "generatedTextLabelViewport"
-        x: root.padding
-        y: root.padding
-        width: Math.max(0, root.width - 2 * root.padding)
-        height: Math.max(0, root.height - 2 * root.padding)
+        x: root.textInset
+        y: root.textInset
+        width: Math.max(0, root.width - 2 * root.textInset)
+        height: Math.max(0, root.height - 2 * root.textInset)
         clip: true
 
         TextEdit {
@@ -240,8 +255,8 @@ BaseSceneComponent {
             height: implicitHeight
             scale: root.textScale
             transformOrigin: Item.TopLeft
-            text: root.editing ? root.labelText
-                               : Translations.forLanguage(root.labelTranslations, Qt.uiLanguage, root.labelText)
+            text: root.editing ? root.labelText : root.fitEnglish ? root.englishText
+                : Translations.forLanguage(root.labelTranslations, Qt.uiLanguage, root.labelText)
             textFormat: TextEdit.PlainText
             color: root.textColor
             font.pixelSize: root.glyphFontSize

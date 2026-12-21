@@ -1,5 +1,12 @@
 .pragma library
 
+var quickColors = {
+    green: { label: "Green", swatch: "#49d469" },
+    red: { label: "Red", swatch: "#ee4c48" },
+    yellow: { label: "Yellow", swatch: "#f1cc43" },
+    blue: { label: "Blue", swatch: "#539cff" }
+}
+
 var entries = {
     "round": {
         "label": "Round",
@@ -8,6 +15,7 @@ var entries = {
         "colors": {
             "green": {
                 "label": "Green",
+                "swatch": "#49d469",
                 "width": 48,
                 "height": 48,
                 "off": "_art/round/green/off.svg",
@@ -15,6 +23,7 @@ var entries = {
             },
             "red": {
                 "label": "Red",
+                "swatch": "#ee4c48",
                 "width": 48,
                 "height": 48,
                 "off": "_art/round/red/off.svg",
@@ -22,6 +31,7 @@ var entries = {
             },
             "blue": {
                 "label": "Blue",
+                "swatch": "#539cff",
                 "width": 48,
                 "height": 48,
                 "off": "_art/round/blue/off.svg",
@@ -36,6 +46,7 @@ var entries = {
         "colors": {
             "green": {
                 "label": "Green",
+                "swatch": "#49d469",
                 "width": 33.938843,
                 "height": 34.028155,
                 "off": "_art/metalBezel/green/off.svg",
@@ -43,6 +54,7 @@ var entries = {
             },
             "tealGreen": {
                 "label": "Teal green",
+                "swatch": "#2dc592",
                 "width": 26.67104,
                 "height": 26.60105,
                 "fit": true,
@@ -51,6 +63,7 @@ var entries = {
             },
             "darkGreen": {
                 "label": "Deep green",
+                "swatch": "#25843d",
                 "width": 23.17944,
                 "height": 23.24044,
                 "fit": true,
@@ -59,6 +72,7 @@ var entries = {
             },
             "red": {
                 "label": "Red",
+                "swatch": "#ee4c48",
                 "width": 35.08865,
                 "height": 35.18099,
                 "fit": true,
@@ -67,6 +81,7 @@ var entries = {
             },
             "softRed": {
                 "label": "Soft red",
+                "swatch": "#db7777",
                 "width": 33.938843,
                 "height": 34.028155,
                 "off": "_art/metalBezel/softRed/off.svg",
@@ -81,6 +96,7 @@ var entries = {
         "colors": {
             "green": {
                 "label": "Green",
+                "swatch": "#49d469",
                 "width": 20.25,
                 "height": 79.254337,
                 "off": "_art/navigationStrip/green/off.svg",
@@ -88,6 +104,7 @@ var entries = {
             },
             "amber": {
                 "label": "Amber",
+                "swatch": "#efa437",
                 "width": 20.25,
                 "height": 79.254337,
                 "off": "_art/navigationStrip/green/off.svg",
@@ -102,6 +119,7 @@ var entries = {
         "colors": {
             "yellow": {
                 "label": "Yellow",
+                "swatch": "#f1cc43",
                 "width": 12.219241,
                 "height": 12.219241,
                 "off": "_art/recessed/yellow/off.svg",
@@ -116,6 +134,7 @@ var entries = {
         "colors": {
             "green": {
                 "label": "Green",
+                "swatch": "#49d469",
                 "width": 61.253173,
                 "height": 33.944733,
                 "off": "_art/rectangular/green/off.svg",
@@ -130,6 +149,8 @@ var entries = {
         "colors": {
             "redGreen": {
                 "label": "Red / green",
+                "swatch": "#ee4c48",
+                "secondSwatch": "#49d469",
                 "width": 90.0,
                 "height": 50.0,
                 "off": "_art/loadStatus/redGreen/off.svg",

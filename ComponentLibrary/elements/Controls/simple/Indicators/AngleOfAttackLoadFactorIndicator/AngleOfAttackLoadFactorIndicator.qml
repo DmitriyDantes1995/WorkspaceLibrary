@@ -3,6 +3,7 @@ import common_qml 1.0
 
 BaseSceneComponent {
     id: root
+    substrateHint: ({shape: "circle", cx: 0.5, cy: 0.5, r: 0.48})
     preserveAspectRatio: true
     previewSource: "Podlogka_Pribor_005.svg"
 

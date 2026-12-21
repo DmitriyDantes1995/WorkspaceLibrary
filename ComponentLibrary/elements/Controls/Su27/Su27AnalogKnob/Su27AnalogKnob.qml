@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick 2.15
 import common_qml 1.0
+import "../Su27Selector/Handles.js" as SelectorHandles
 import "../Su27Selector/_parts"
 
 RotaryAnalog {
@@ -12,6 +13,7 @@ RotaryAnalog {
     implicitWidth: 148
     implicitHeight: 148
     property string profile: "volume"
+    property string handleStyle: "auto"
     readonly property var catalogVariantProperties: ["profile"]
     readonly property string catalogSection: profileData?.scaleMarks === false ? "bare" : "scaled"
     readonly property var pressureLabels: [{ ru: "МИН", en: "MIN" }, "", "", "", "", { ru: "МАКС", en: "MAX" }]
@@ -37,23 +39,32 @@ RotaryAnalog {
     maximumAngle: endAngleFor(profileData)
     wheelStep: (maximumValue - minimumValue) / 100
     enabled: profileData !== undefined
-    customProperties: ({ profile: profile, value: value })
+    customProperties: (handleStyle !== "auto"
+                       ? { profile: profile, value: value, handleStyle: handleStyle }
+                       : { profile: profile, value: value })
     propertySchema: ({
         profile: { displayName: "Profile", type: "enum", bindable: false,
             previewComponent: knobPreview,
             values: Object.keys(profiles).map(function(name) { return { label: name, value: name } }) },
+        handleStyle: { hidden: true, bindable: false },
         value: { displayName: "Value", type: "number", bindable: true, access: "readWrite", min: minimumValue, max: maximumValue, step: wheelStep }
     })
     function synchronizePropertyMap() {
         // Range normalization can run before this derived map is initialized.
         if (!customProperties) return
-        if (customProperties.profile !== profile || customProperties.value !== value) {
+        if (customProperties.profile !== profile || customProperties.value !== value
+                || customProperties.handleStyle !== (handleStyle !== "auto" ? handleStyle : undefined)) {
             customProperties.profile = profile
             customProperties.value = value
+            if (handleStyle !== "auto")
+                customProperties.handleStyle = handleStyle
+            else
+                delete customProperties.handleStyle
             customPropertiesChanged()
         }
     }
     onProfileChanged: synchronizePropertyMap()
+    onHandleStyleChanged: synchronizePropertyMap()
 
     function startAngleFor(definition) {
         return definition && definition.minimumAngle !== undefined ? definition.minimumAngle : -135
@@ -66,6 +77,7 @@ RotaryAnalog {
     KnobFace {
         anchors.fill: parent
         definition: root.profileData
+        handleStyle: root.handleStyle
         visualAngle: root.visualAngle
     }
 
@@ -81,6 +93,7 @@ RotaryAnalog {
     component KnobFace: RotaryFace {
         id: face
         property var definition: null
+        property string handleStyle: "auto"
         property real visualAngle: 0
         readonly property real startAngle: root.startAngleFor(definition)
         readonly property real endAngle: root.endAngleFor(definition)
@@ -97,12 +110,28 @@ RotaryAnalog {
         scaleMarks: !definition || definition.scaleMarks !== false
         taperedScale: !!definition && definition.taperedScale === true
 
-        RotaryHandle {
+        Loader {
+            id: grip
+            objectName: "analogKnobGrip"
             anchors.centerIn: parent
-            width: Math.min(face.width, face.height)
+            readonly property bool guidance: face.handleStyle === "guidance"
+            width: Math.min(face.width, face.height) * (guidance ? 0.9 : 1)
             height: width
-            handle: face.definition?.handle || "arrow"
             rotation: face.visualAngle
+            sourceComponent: guidance ? guidanceHandle : originalHandle
+
+            Component {
+                id: guidanceHandle
+                AdaptiveSvgImage {
+                    source: Qt.resolvedUrl("../Su27Selector/" + SelectorHandles.entries.guidance.source)
+                    fillMode: Image.PreserveAspectFit
+                }
+            }
+
+            Component {
+                id: originalHandle
+                RotaryHandle { handle: face.definition?.handle || "arrow" }
+            }
         }
     }
 }

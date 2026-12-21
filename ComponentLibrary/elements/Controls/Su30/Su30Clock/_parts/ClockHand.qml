@@ -5,7 +5,7 @@ Item {
     property real handLength: 50
     property real thickness: 2
     property real tail: 0
-    property color handColor: "#edf0b8"
+    property color handColor: "#eee7d2"
     transformOrigin: Item.TopLeft
     Rectangle {
         x: -root.thickness / 2

@@ -21,6 +21,10 @@ RotaryDiscrete {
     readonly property string effectiveAppearance: appearance === "auto"
         ? (placement ? placement.appearance : "pointer") : appearance
     readonly property var bodyRect: placement ? placement.bodyRect : [0, 0, 1, 1]
+    substrateHint: width > 0 && height > 0 ? ({
+        shape: "circle", cx: bodyRect[0] + bodyRect[2] / 2, cy: bodyRect[1] + bodyRect[3] / 2,
+        r: Math.min(width * bodyRect[2], height * bodyRect[3]) / (2 * Math.min(width, height))
+    }) : null
     property int positionCount: 6
     property real firstAngle: 30
     property real angleStep: 30

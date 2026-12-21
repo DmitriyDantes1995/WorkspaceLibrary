@@ -8,6 +8,10 @@ RotaryAnalog {
     id: root
     my_type: "KnurledKnob"
     my_subtype: "KnurledKnob"
+    substrateHint: width > 0 && height > 0 && bodyRect ? ({
+        shape: "circle", cx: bodyRect[0] + bodyRect[2] / 2, cy: bodyRect[1] + bodyRect[3] / 2,
+        r: Math.min(width * bodyRect[2], height * bodyRect[3]) / (2 * Math.min(width, height))
+    }) : null
     implicitWidth: look ? look.width : (controlMode === "trim" ? 69.331502 : 57.47716)
     implicitHeight: look ? look.height : implicitWidth
     previewSource: look ? (look.preview || look.scale) : "knob.svg"

@@ -12,6 +12,8 @@ BaseSceneComponent {
     required property var wheelStrip
     required property var wheelTravel
     required property var testArea
+    property rect counterArea: Qt.rect(0, 0, 1, 1)
+    property Component counterArtwork: null
 
     property bool runtimeMode: false
     property real value: 0
@@ -34,53 +36,81 @@ BaseSceneComponent {
         }
     }
 
+    Item {
+        id: counterFace
+        x: root.counterArea.x * root.width
+        y: root.counterArea.y * root.height
+        width: root.counterArea.width * root.width
+        height: root.counterArea.height * root.height
+    }
+
     AdaptiveSvgImage {
+        parent: counterFace
+        z: 0
         anchors.fill: parent
-        source: root.artworkDirectory + "back.svg"
+        visible: root.counterArtwork === null
+        source: root.counterArtwork === null ? root.artworkDirectory + "back.svg" : ""
     }
 
     Repeater {
-        model: root.fixedDigits
+        parent: counterFace
+        model: root.counterArtwork === null ? root.fixedDigits : []
         delegate: AdaptiveSvgImage {
             required property int index
             required property var modelData
 
-            x: modelData[0] * root.width
-            y: modelData[1] * root.height
-            width: modelData[2] * root.width
-            height: modelData[3] * root.height
+            z: 1
+            x: modelData[0] * counterFace.width
+            y: modelData[1] * counterFace.height
+            width: modelData[2] * counterFace.width
+            height: modelData[3] * counterFace.height
             readonly property int digit: Math.floor(root.displayValue / (index === 0 ? 1000 : 100)) % 10
             source: Qt.resolvedUrl("digit_" + digit + ".svg")
         }
     }
 
     Item {
-        x: root.wheelWindow[0] * root.width
-        y: root.wheelWindow[1] * root.height
-        width: root.wheelWindow[2] * root.width
-        height: root.wheelWindow[3] * root.height
+        parent: counterFace
+        z: 2
+        visible: root.counterArtwork === null
+        x: root.wheelWindow[0] * counterFace.width
+        y: root.wheelWindow[1] * counterFace.height
+        width: root.wheelWindow[2] * counterFace.width
+        height: root.wheelWindow[3] * counterFace.height
         clip: true
 
         AdaptiveSvgImage {
             objectName: "rollingStrip"
-            x: (root.wheelStrip[0] - root.wheelWindow[0] + root.wheelTravel[0] * root.rollingDigit) * root.width
-            y: (root.wheelStrip[1] - root.wheelWindow[1] + root.wheelTravel[1] * root.rollingDigit) * root.height
-            width: root.wheelStrip[2] * root.width
-            height: root.wheelStrip[3] * root.height
-            source: root.artworkDirectory + "strip.svg"
+            x: (root.wheelStrip[0] - root.wheelWindow[0] + root.wheelTravel[0] * root.rollingDigit) * counterFace.width
+            y: (root.wheelStrip[1] - root.wheelWindow[1] + root.wheelTravel[1] * root.rollingDigit) * counterFace.height
+            width: root.wheelStrip[2] * counterFace.width
+            height: root.wheelStrip[3] * counterFace.height
+            source: root.counterArtwork === null ? root.artworkDirectory + "strip.svg" : ""
         }
     }
 
     AdaptiveSvgImage {
+        parent: counterFace
+        z: 3
         anchors.fill: parent
-        source: root.artworkDirectory + "front.svg"
+        visible: root.counterArtwork === null
+        source: root.counterArtwork === null ? root.artworkDirectory + "front.svg" : ""
+    }
+
+    Loader {
+        parent: counterFace
+        z: 3
+        anchors.fill: parent
+        sourceComponent: root.counterArtwork
     }
 
     MouseArea {
-        x: root.testArea[0] * root.width
-        y: root.testArea[1] * root.height
-        width: root.testArea[2] * root.width
-        height: root.testArea[3] * root.height
+        parent: counterFace
+        z: 4
+        x: root.testArea[0] * counterFace.width
+        y: root.testArea[1] * counterFace.height
+        width: root.testArea[2] * counterFace.width
+        height: root.testArea[3] * counterFace.height
         enabled: root.runtimeMode
         cursorShape: Qt.PointingHandCursor
         onPressed: {

@@ -12,6 +12,7 @@ BaseSceneComponent {
     readonly property string catalogSection: "round"
     readonly property real designWidth: 200
     readonly property real designHeight: 210
+    substrateHint: ({shape: "circle", cx: 0.5, cy: 96 / 210, r: 94 / 200})
     width: designWidth; height: designHeight
     preserveAspectRatio: true
     property bool runtimeMode: false
@@ -56,21 +57,21 @@ BaseSceneComponent {
         CockpitLegend {
             x: 72; y: 176; width: 56; height: 12
             legendKey: "su27.clock.time"
-            color: "#dce1ab"
+            color: "#eee7d2"
             font.pixelSize: 8
         }
         CockpitLegend {
             x: 1; y: 127; width: 48; height: 10
             rotation: 60
             legendKey: "su27.clock.flight"
-            color: "#dce1ab"
+            color: "#eee7d2"
             font.pixelSize: 6
         }
         CockpitLegend {
             x: 154; y: 127; width: 48; height: 10
             rotation: -60
             legendKey: "su27.clock.stopwatch"
-            color: "#dce1ab"
+            color: "#eee7d2"
             font.pixelSize: 5
         }
         ClockHand { objectName:"flightHourHand"; x:67; y:124; handLength:12; thickness:2.3; rotation:root.angle(root.flightSeconds,43200) }
@@ -80,7 +81,7 @@ BaseSceneComponent {
         ClockHand { objectName:"minuteHand"; x:100; y:96; handLength:65; thickness:2.3; rotation:root.angle(root.timeSeconds,3600) }
         ClockHand { objectName:"secondHand"; x:100; y:96; handLength:73; thickness:1; handColor:"#e7a15a"; rotation:root.angle(root.timeSeconds,60) }
         ClockHand { objectName:"stopwatchSecondHand"; x:100; y:96; handLength:66; thickness:1.2; tail:14; rotation:root.angle(root.stopwatchSeconds,60) }
-        Rectangle { x:98; y:94; width:4; height:4; radius:2; color:"#edf0b8" }
+        Rectangle { x:98; y:94; width:4; height:4; radius:2; color:"#eee7d2" }
         ClockButton {
             id:flightControl; objectName:"flightButton"; x:34; y:173
             runtimeMode:root.runtimeMode

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="81" viewBox="0 0 100 81">
+  <defs>
+    <linearGradient id="housing" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#181a1b"/>
+      <stop offset=".09" stop-color="#414448"/>
+      <stop offset=".20" stop-color="#707478"/>
+      <stop offset=".28" stop-color="#303236"/>
+      <stop offset=".72" stop-color="#282a2d"/>
+      <stop offset=".83" stop-color="#55595d"/>
+      <stop offset=".93" stop-color="#333639"/>
+      <stop offset="1" stop-color="#151617"/>
+    </linearGradient>
+    <linearGradient id="plate" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f8f6ee"/>
+      <stop offset=".5" stop-color="#f0eee5"/>
+      <stop offset="1" stop-color="#e3e1d7"/>
+    </linearGradient>
+    <linearGradient id="hinge">
+      <stop stop-color="#34393a"/>
+      <stop offset=".45" stop-color="#777d7b"/>
+      <stop offset="1" stop-color="#262829"/>
+    </linearGradient>
+  </defs>
+  <path d="M1 3H95L99 7V74L95 78H1Z" fill="#141617"/>
+  <rect x="1" y="6" width="8" height="69" rx="1.5" fill="url(#hinge)"/>
+  <path d="M9 2H94L99 7V74L94 79H9Q6 79 6 76V5Q6 2 9 2Z" fill="url(#housing)" stroke="#242628"/>
+  <path d="M10 9H93M10 71H93" fill="none" stroke="#96999a" stroke-opacity=".48" stroke-width="1.1"/>
+  <rect x="8" y="20" width="87" height="42" rx="3" fill="#191a1b"/>
+  <rect x="9" y="21" width="85" height="40" rx="2.6" fill="url(#plate)" stroke="#a9a69d" stroke-width=".8"/>
+  <path d="M11 23H92" fill="none" stroke="#fffdf8" stroke-opacity=".8"/>
+</svg>

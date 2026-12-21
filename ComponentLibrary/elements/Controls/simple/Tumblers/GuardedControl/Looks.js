@@ -137,10 +137,29 @@ var entries = {
         "open": ["_art/off-default/open_0.svg", "_art/off-default/open_1.svg"],
         "legend": {
             "center": [0.65, 0.5], "size": [0.66, 0.5],
-            "bold": true, "color": "#303030", "fontScale": 0.47, "keys": ["su27.pnk.cutoff"]
+            "bold": true, "color": "#303030", "fontScale": 0.47, "editable": true,
+            "keys": ["su27.pnk.cutoff"]
         },
         "regions": [
             {"x": 0.31132187206734185, "y": 0.09183610585623345, "width": 0.687725927406999, "height": 0.8375006958867091, "action": "open"},
+            {"x": 0.03332335364119536, "y": 0.09190034358022826, "width": 0.25376196580296906, "height": 0.8375892645455639, "action": "close"}
+        ],
+        "button": [0.4745431, 0.43303639, 0.39235458, 0.38867444]
+    },
+    "pnkCutoff": {
+        "label": "PNK cutoff cover",
+        "width": 100,
+        "height": 81,
+        "maximum": 1,
+        "closed": ["_art/pnkCutoff/closed.svg", "_art/pnkCutoff/closed.svg"],
+        "open": ["_art/off-default/open_0.svg", "_art/off-default/open_1.svg"],
+        "legend": {
+            "center": [0.515, 0.506], "size": [0.82, 0.49],
+            "bold": true, "color": "#303030", "fontScale": 0.42, "editable": true,
+            "keys": ["su27.pnk.cutoff"]
+        },
+        "regions": [
+            {"x": 0.04, "y": 0.04, "width": 0.92, "height": 0.92, "action": "open"},
             {"x": 0.03332335364119536, "y": 0.09190034358022826, "width": 0.25376196580296906, "height": 0.8375892645455639, "action": "close"}
         ],
         "button": [0.4745431, 0.43303639, 0.39235458, 0.38867444]
@@ -159,6 +178,12 @@ var entries = {
         "button": [0.1309172, 0.42446615, 0.66579718, 0.36793736]
     }
 }
+
+entries.metalYellowU = Object.assign({}, entries.redU, {
+    "label": "Gray U-shaped cover with yellow markings",
+    "closed": ["_art/metalYellowU/closed_0.svg", "_art/metalYellowU/closed_1.svg"],
+    "open": ["_art/metalYellowU/open_0.svg", "_art/metalYellowU/open_1.svg"]
+})
 
 // Artwork overrides for instances saved with older marking keys.
 var savedMarkings = {
