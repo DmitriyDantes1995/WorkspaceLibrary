@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" height="149.423" width="193.5178" viewBox="-87.6589 -74.81259 193.5178 149.423">
-  <g transform="rotate(89.99318)">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" height="214" width="214" viewBox="-107 -107 214 214">
+  <g transform="rotate(-90.00682)">
     <use height="87.2" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="87.2" xlink:href="#shape0" />
     <use height="149.5" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="87.2" xlink:href="#shape1" />
   </g>
@@ -59,11 +59,11 @@
       <stop offset="1.0" stop-color="#606c6a" />
     </radialGradient>
     <radialGradient cx="0" cy="0" gradientTransform="matrix(-0.0556, 0.0, 0.0, -0.0556, -1.25, -87.5)" gradientUnits="userSpaceOnUse" id="gradient8" r="819.2" spreadMethod="pad">
-      <stop offset="0.0" stop-color="#000000" />
-      <stop offset="0.08235294117647059" stop-color="#ffffff" />
-      <stop offset="0.2196078431372549" stop-color="#ffffff" />
-      <stop offset="0.6588235294117647" stop-color="#fef189" />
-      <stop offset="0.9607843137254902" stop-color="#eed600" />
+      <stop offset="0.0" stop-color="#333300" />
+      <stop offset="0.11764705882352941" stop-color="#ffffc4" />
+      <stop offset="0.6352941176470588" stop-color="#ffff66" />
+      <stop offset="0.7843137254901961" stop-color="#fef189" />
+      <stop offset="0.9019607843137255" stop-color="#eed600" />
     </radialGradient>
   </defs>
 </svg>

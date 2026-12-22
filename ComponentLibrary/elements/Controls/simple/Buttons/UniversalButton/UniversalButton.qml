@@ -18,7 +18,7 @@ Buttons.MarkableButton {
         : labelBottomRight || Object.values(labelBottomRightTranslations || {}).some(text => !!text)
           ? "topBottomCorner"
         : labelBottom || Object.values(labelBottomTranslations || {}).some(text => !!text) ? "topBottom" : "single"
-    markingArrangement: markingsVisible && markingLayouts.includes(markingLayout) ? markingLayout : ""
+    markingArrangement: markingsVisible ? effectiveMarkingLayout : ""
     keepEmptyMarkingTranslation: true
     readonly property var originalFace: BoardLooks.plain[appearance]
 
@@ -37,7 +37,7 @@ Buttons.MarkableButton {
                  + "H 9 Q 5 37 5 33 V 10 Q 5 6 9 6 Z"
 
     customProperties: Object.assign({}, standardProperties, {appearance: appearance},
-                                    markingArrangement ? {markingLayout: markingArrangement} : {})
+                                    markingsVisible && markingLayouts.includes(markingLayout) ? {markingLayout} : {})
     propertySchema: {
         const schema = Object.assign({}, standardPropertySchema, {
             appearance: { hidden: true, bindable: false },

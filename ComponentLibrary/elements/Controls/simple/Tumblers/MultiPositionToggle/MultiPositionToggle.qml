@@ -28,12 +28,15 @@ RotaryDiscrete {
     })
 
     function frame(key, position) {
-        return (Looks.entries[key] || Looks.entries.classic).frames[position]
+        const style = Looks.entries[key] || Looks.entries.classic
+        return style.rotatingFace || style.frames[position]
     }
 
     AdaptiveSvgImage {
         anchors.fill: parent
         source: Qt.resolvedUrl(root.frame(root.appearance, root.currentState))
+        // The centered lever uses the same detents for drawing, clicks and the wheel.
+        rotation: root.look.rotatingFace ? root.visualAngle - root.angles[0] : 0
         fillMode: Image.PreserveAspectFit
     }
 }

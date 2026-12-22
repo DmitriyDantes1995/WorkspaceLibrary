@@ -20,6 +20,8 @@ MomentaryButton {
     property bool showDivider: false
     property bool markingsVisible: true
     property string markingArrangement: ""
+    // The editor previews the draft on the same face without changing the saved translations.
+    property var editorMarking: null
     property bool keepEmptyMarkingTranslation: false
 
     property string labelTop: ""
@@ -45,6 +47,12 @@ MomentaryButton {
 
     function markingLegend(field) {
         return ({labelTop: topText, labelBottom: bottomText, labelBottomRight: bottomRight})[field] ?? null
+    }
+
+    function faceText(field) {
+        if (editorMarking?.field === field)
+            return editorMarking.text
+        return markingText(root[field + "Translations"], root[field])
     }
 
     function markingText(translations, source) {
@@ -180,7 +188,7 @@ MomentaryButton {
                 height: root.markingHeight
                 rotation: root.markingRotation
 
-                function sectorRect(field, layout) {
+                function sectorRect(field, layout = root.markingArrangement) {
                     if (layout === "single")
                         return Qt.rect(0, 0, root.singleTextWidth, height)
                     const split = layout === "topBottomCorner"
@@ -206,7 +214,7 @@ MomentaryButton {
                     height: marking.hasLowerRow ? marking.topRowHeight : (singleLine ? 13 : 9)
                     y: marking.hasLowerRow ? 0 : (marking.height - height) / 2
                     width: marking.width - (arrow.visible ? arrow.width + 3 : 0)
-                    text: root.markingText(root.labelTopTranslations, root.labelTop)
+                    text: root.faceText("labelTop")
                     customFontSize: root.labelTopFontSize
                     positionOffset: marking.offsetInButtonAxes(root.labelTopOffsetX, root.labelTopOffsetY)
                 }
@@ -237,7 +245,7 @@ MomentaryButton {
                                                 : (singleLine ? 13 : marking.height)
                     y: marking.hasUpperRow ? marking.topRowHeight : (marking.height - height) / 2
                     width: marking.splitLowerRow ? marking.width / 2 : marking.width
-                    text: root.markingText(root.labelBottomTranslations, root.labelBottom)
+                    text: root.faceText("labelBottom")
                     customFontSize: root.labelBottomFontSize
                     positionOffset: marking.offsetInButtonAxes(root.labelBottomOffsetX, root.labelBottomOffsetY)
                 }
@@ -249,7 +257,7 @@ MomentaryButton {
                     y: bottomText.y
                     width: marking.width / 2
                     height: bottomText.height
-                    text: root.markingText(root.labelBottomRightTranslations, root.labelBottomRight)
+                    text: root.faceText("labelBottomRight")
                     customFontSize: root.labelBottomRightFontSize
                     positionOffset: marking.offsetInButtonAxes(root.labelBottomRightOffsetX, root.labelBottomRightOffsetY)
                 }
@@ -294,6 +302,7 @@ MomentaryButton {
         property point positionOffset: Qt.point(0, 0)
         readonly property bool automaticSize: customFontSize <= 0
 
+        clip: root.markingArrangement !== ""
         visible: text.length > 0
         color: "#f3f0e8"
         font.family: "Arial"
