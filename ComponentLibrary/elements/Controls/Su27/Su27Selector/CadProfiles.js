@@ -37,7 +37,7 @@ var names = {
     fuelType: "Тип топлива",
     fuelMode: "Режим топлива",
     guidance: "Наведение · ПАРА",
-    leader: "КП · ВЕДУЩ · ВОДОМ",
+    leader: "КП · ВЕДУЩ · ВЕДОМ",
     pn187Program: "Программа ПН-187",
     pn184Channels: "Каналы ПН-184",
     pn188Range: "Высота ПН-188",
@@ -68,6 +68,7 @@ var legends = {
     ],
     guidance: [
         { key: "su27.scale.pair", bounds: [0.329, 0.097, 0.213, 0.081] },
+        { key: "su27.scale.guided", bounds: [0.649, 0.171, 0.351, 0.100] },
         { key: "su27.scale.groundGuidance", bounds: [0.739, 0.305, 0.120, 0.100] },
         { key: "su27.scale.off", bounds: [0.783, 0.459, 0.201, 0.084] }
     ],

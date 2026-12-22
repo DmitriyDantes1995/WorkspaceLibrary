@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" height="149.423" width="193.5178" viewBox="-87.6589 -74.81259 193.5178 149.423">
-  <g transform="rotate(89.99318)">
-    <use height="87.2" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="87.2" xlink:href="#shape0" />
-    <use height="123.7" transform="matrix(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)" width="111.0" xlink:href="#shape1" />
+  <g>
+    <use transform="rotate(89.99318)" xlink:href="#shape0" />
+    <use transform="rotate(51.07246) scale(0.68)" xlink:href="#shape1" />
   </g>
   <defs>
     <g id="shape0">

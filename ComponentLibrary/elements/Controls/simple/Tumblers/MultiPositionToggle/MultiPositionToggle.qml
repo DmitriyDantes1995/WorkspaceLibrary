@@ -14,6 +14,8 @@ RotaryDiscrete {
     implicitWidth: look.width
     implicitHeight: look.height
     angles: look.angles
+    inputCenterX: width / 2 + ((look.pivot?.[0] ?? 0.5) - 0.5) * artwork.paintedWidth
+    inputCenterY: height / 2 + ((look.pivot?.[1] ?? 0.5) - 0.5) * artwork.paintedHeight
     previewSource: frame(appearance, 0)
 
     customProperties: ({ appearance: root.appearance, value: root.value })
@@ -32,6 +34,7 @@ RotaryDiscrete {
     }
 
     AdaptiveSvgImage {
+        id: artwork
         anchors.fill: parent
         source: Qt.resolvedUrl(root.frame(root.appearance, root.currentState))
         fillMode: Image.PreserveAspectFit

@@ -12,7 +12,8 @@ var entries = {
         "label": "Classic lever, 4 positions",
         "width": 74.45603,
         "height": 57.49056,
-        "angles": [-41.95, -91.166, 59.681, -44.86],
+        "angles": [-90, 0, 90, 180],
+        "pivot": [87.6589 / 193.5178, 74.81259 / 149.423],
         "frames": ["_art/classicFour/state_0.svg", "_art/classicFour/state_1.svg", "_art/classicFour/state_2.svg", "_art/classicFour/state_3.svg"]
     },
     "ring": {

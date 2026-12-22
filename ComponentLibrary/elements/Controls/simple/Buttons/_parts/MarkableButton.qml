@@ -42,9 +42,15 @@ MomentaryButton {
     property bool showOutline: false
     property color outlineColor: "#e7bf42"
     readonly property alias markingSurface: marking
+    property var editorMarking: null
 
     function markingLegend(field) {
-        return ({labelTop: topText, labelBottom: bottomText, labelBottomRight: bottomRight})[field] ?? null
+        return ({labelTop: topText.legend, labelBottom: bottomText.legend, labelBottomRight: bottomRight.legend})[field] ?? null
+    }
+
+    function markingContent(field) {
+        return editorMarking?.field === field ? editorMarking.text
+                                               : markingText(root[field + "Translations"], root[field])
     }
 
     function markingText(translations, source) {
@@ -163,15 +169,17 @@ MomentaryButton {
                 id: marking
                 readonly property bool usesLayout: root.markingArrangement !== ""
                 readonly property bool splitLowerRow: usesLayout
-                    ? root.markingArrangement === "topBottomCorner" : bottomRight.visible
-                readonly property bool hasUpperRow: usesLayout || topText.visible || arrow.visible
+                    ? root.markingArrangement === "topBottomCorner" : bottomRight.caption.length > 0
+                readonly property bool hasUpperRow: usesLayout || topText.caption.length > 0 || arrow.visible
                 readonly property bool hasLowerRow: usesLayout ? root.markingArrangement !== "single"
-                                                               : bottomText.visible || bottomRight.visible
+                                                               : bottomText.caption.length > 0 || bottomRight.caption.length > 0
+                readonly property bool dividedRows: hasLowerRow
+                    && (hasUpperRow || (root.my_type === "UniversalButton" && (root.showDivider || splitLowerRow)))
                 readonly property bool singleText: usesLayout ? !hasLowerRow && !arrow.visible
-                    : !arrow.visible && !bottomRight.visible && hasUpperRow !== hasLowerRow
-                readonly property int topLines: topText.text.split("\n").length
-                readonly property int bottomLines: Math.max(bottomText.text.split("\n").length,
-                                                            bottomRight.text.split("\n").length)
+                    : !dividedRows && !arrow.visible && !splitLowerRow && hasUpperRow !== hasLowerRow
+                readonly property int topLines: topText.caption.split("\n").length
+                readonly property int bottomLines: Math.max(bottomText.caption.split("\n").length,
+                                                            bottomRight.caption.split("\n").length)
                 readonly property real topRowHeight: height * topLines / (topLines + bottomLines)
 
                 x: root.markingCenter.x - width / 2
@@ -180,15 +188,23 @@ MomentaryButton {
                 height: root.markingHeight
                 rotation: root.markingRotation
 
-                function sectorRect(field, layout) {
-                    if (layout === "single")
-                        return Qt.rect(0, 0, root.singleTextWidth, height)
-                    const split = layout === "topBottomCorner"
+                function sectorRect(field) {
+                    if (dividedRows) {
+                        if (field === "labelTop")
+                            return Qt.rect(0, 0, width - (arrow.visible ? arrow.width + 3 : 0), topRowHeight)
+                        const rowWidth = splitLowerRow ? width / 2 : width
+                        return Qt.rect(field === "labelBottomRight" ? rowWidth : 0,
+                                       topRowHeight, rowWidth, height - topRowHeight)
+                    }
+                    const rowHeight = singleText ? 13 : 9
+                    const start = (height - rowHeight) / 2
                     if (field === "labelTop")
-                        return Qt.rect(0, 0, root.markingWidth, topRowHeight)
-                    const rowWidth = split ? root.markingWidth / 2 : root.markingWidth
-                    return Qt.rect(field === "labelBottomRight" ? rowWidth : 0,
-                                   topRowHeight, rowWidth, height - topRowHeight)
+                        return Qt.rect(0, hasLowerRow ? 0 : start,
+                                       width - (arrow.visible ? arrow.width + 3 : 0),
+                                       hasLowerRow ? start : rowHeight)
+                    if (splitLowerRow)
+                        return Qt.rect(field === "labelBottomRight" ? width / 2 : 0, 0, width / 2, height)
+                    return Qt.rect(0, start, width, rowHeight)
                 }
 
                 function offsetInButtonAxes(x, y) {
@@ -199,23 +215,17 @@ MomentaryButton {
                     return Qt.point(x * cosine - y * sine, x * sine + y * cosine)
                 }
 
-                FaceText {
+                LegendSlot {
                     id: topText
-                    objectName: "buttonTopLegend"
-                    singleLine: marking.singleText
-                    height: marking.hasLowerRow ? marking.topRowHeight : (singleLine ? 13 : 9)
-                    y: marking.hasLowerRow ? 0 : (marking.height - height) / 2
-                    width: marking.width - (arrow.visible ? arrow.width + 3 : 0)
-                    text: root.markingText(root.labelTopTranslations, root.labelTop)
-                    customFontSize: root.labelTopFontSize
-                    positionOffset: marking.offsetInButtonAxes(root.labelTopOffsetX, root.labelTopOffsetY)
+                    field: "labelTop"
+                    legendName: "buttonTopLegend"
                 }
 
                 Shape {
                     id: arrow
                     visible: root.arrowDirection !== 0
                     objectName: "buttonLegacyArrow"
-                    x: topText.visible ? marking.width - width - 2 : (marking.width - width) / 2
+                    x: topText.caption.length ? marking.width - width - 2 : (marking.width - width) / 2
                     y: topText.y + (topText.height - height) / 2
                     width: 8
                     height: 8
@@ -229,35 +239,22 @@ MomentaryButton {
                     }
                 }
 
-                FaceText {
+                LegendSlot {
                     id: bottomText
-                    objectName: "buttonBottomLegend"
-                    singleLine: marking.singleText
-                    height: marking.hasUpperRow ? marking.height - marking.topRowHeight
-                                                : (singleLine ? 13 : marking.height)
-                    y: marking.hasUpperRow ? marking.topRowHeight : (marking.height - height) / 2
-                    width: marking.splitLowerRow ? marking.width / 2 : marking.width
-                    text: root.markingText(root.labelBottomTranslations, root.labelBottom)
-                    customFontSize: root.labelBottomFontSize
-                    positionOffset: marking.offsetInButtonAxes(root.labelBottomOffsetX, root.labelBottomOffsetY)
+                    field: "labelBottom"
+                    legendName: "buttonBottomLegend"
                 }
 
-                FaceText {
+                LegendSlot {
                     id: bottomRight
-                    objectName: "buttonBottomRightLegend"
-                    x: marking.width / 2
-                    y: bottomText.y
-                    width: marking.width / 2
-                    height: bottomText.height
-                    text: root.markingText(root.labelBottomRightTranslations, root.labelBottomRight)
-                    customFontSize: root.labelBottomRightFontSize
-                    positionOffset: marking.offsetInButtonAxes(root.labelBottomRightOffsetX, root.labelBottomRightOffsetY)
+                    field: "labelBottomRight"
+                    legendName: "buttonBottomRightLegend"
                 }
 
                 Shape {
                     objectName: "buttonHorizontalDivider"
                     anchors.fill: parent
-                    visible: root.showDivider && marking.hasUpperRow && marking.hasLowerRow
+                    visible: root.showDivider && marking.dividedRows
                     antialiasing: true
                     ShapePath {
                         strokeWidth: 1.15
@@ -284,6 +281,30 @@ MomentaryButton {
                     }
                 }
             }
+        }
+    }
+
+    component LegendSlot: Item {
+        id: slot
+        required property string field
+        required property string legendName
+        readonly property string caption: root.markingContent(field)
+        readonly property alias legend: textItem
+        readonly property rect area: marking.sectorRect(field)
+        x: area.x
+        y: area.y
+        width: area.width
+        height: area.height
+        clip: root.my_type === "UniversalButton"
+        FaceText {
+            id: textItem
+            objectName: slot.legendName
+            width: parent.width
+            height: parent.height
+            singleLine: marking.singleText && slot.field !== "labelBottomRight"
+            text: slot.caption
+            customFontSize: root[slot.field + "FontSize"]
+            positionOffset: marking.offsetInButtonAxes(root[slot.field + "OffsetX"], root[slot.field + "OffsetY"])
         }
     }
 

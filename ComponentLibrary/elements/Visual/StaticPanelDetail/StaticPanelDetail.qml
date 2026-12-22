@@ -19,7 +19,7 @@ BaseSceneComponent {
     readonly property var artworks: ({
         lever: {
             label: qsTr("Metal lever"),
-            file: "simple/Tumblers/2Position/UniversalToggleSwitch/_art/silverHorizontal/state_0.svg"
+            file: "simple/Tumblers/2Position/UniversalToggleSwitch/_art/silverHorizontal/state_0_clean.svg"
         },
         lightHandle: {
             label: qsTr("Light selector handle"),
