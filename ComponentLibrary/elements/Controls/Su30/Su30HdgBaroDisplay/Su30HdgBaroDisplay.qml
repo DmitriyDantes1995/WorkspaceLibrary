@@ -6,6 +6,7 @@ import "_parts"
 BaseSceneComponent {
     id:root
     my_type:"Su30HdgBaroDisplay"
+    componentInfo: ({ title: "HDG / BARO", pulseSequence: ["brightnessMinus", "brightnessPlus", "feButton"] })
     my_subtype:"Su30HdgBaroDisplay"
     componentPath:"elements/Controls/Su30/Su30HdgBaroDisplay/Su30HdgBaroDisplay.qml"
     previewSource:"preview.png"
@@ -31,14 +32,14 @@ BaseSceneComponent {
     onFitModeChanged:synchronizeState("fitMode",fitMode)
     customProperties:({brightnessMinus:brightnessMinus,brightnessPlus:brightnessPlus,feButton:feButton,hdg:hdg,baro:baro,indicator:indicator,targetWindowTitle:targetWindowTitle,fitMode:fitMode})
     propertySchema:({
-        brightnessMinus:{displayName:"Brightness в€’",type:"enum",bindable:true,access:"readWrite",values:[{label:"Released",value:0},{label:"Pressed",value:1}]},
-        brightnessPlus:{displayName:"Brightness +",type:"enum",bindable:true,access:"readWrite",values:[{label:"Released",value:0},{label:"Pressed",value:1}]},
+        brightnessMinus:{displayName:"Уменьшить яркость",type:"enum",bindable:true,access:"readWrite",values:[{label:"Released",value:0},{label:"Pressed",value:1}]},
+        brightnessPlus:{displayName:"Увеличить яркость",type:"enum",bindable:true,access:"readWrite",values:[{label:"Released",value:0},{label:"Pressed",value:1}]},
         feButton:{displayName:"FE",type:"enum",bindable:true,access:"readWrite",values:[{label:"Released",value:0},{label:"Pressed",value:1}]},
-        hdg:{displayName:"HDG",type:"number",unit:"°",step:1,bindable:true,access:"readWrite"},
-        baro:{displayName:"BARO",type:"number",unit:"°",step:1,bindable:true,access:"readWrite"},
+        hdg:{displayName:"HDG",type:"number",unit:"°",min:0,max:359,step:1,bindable:true,access:"readWrite"},
+        baro:{displayName:"BARO",type:"number",unit:"°",min:0,max:359,step:1,bindable:true,access:"readWrite"},
         indicator:{displayName:"Upper indicator",type:"enum",bindable:true,values:[{label:"Off",value:0},{label:"On",value:1}]},
         targetWindowTitle:{displayName:"Window title",type:"string",bindable:true},
-        fitMode:{displayName:"Fit mode",type:"enum",bindable:true,values:[{label:"Fit",value:"fit"},{label:"Crop",value:"crop"},{label:"Stretch",value:"stretch"}]}
+        fitMode:{displayName:"Fit mode",type:"enum",bindable:false,values:[{label:"Fit",value:"fit"},{label:"Crop",value:"crop"},{label:"Stretch",value:"stretch"}]}
     })
     onCustomPropertiesChanged: {
         var obsolete=["hdgMinus","hdgPlus","baroMinus","baroPlus"]

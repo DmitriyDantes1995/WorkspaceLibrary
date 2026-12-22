@@ -6,6 +6,7 @@ import "_parts"
 BaseSceneComponent {
     id: root
     my_type: "Su30Clock"
+    componentInfo: ({ title: "Часы", interaction: "Нажмите кнопку на часах" })
     my_subtype: "Su30Clock"
     componentPath: "elements/Controls/Su30/Su30Clock/Su30Clock.qml"
     previewSource: "preview.png"
@@ -30,12 +31,12 @@ BaseSceneComponent {
     customProperties: ({timeSeconds:timeSeconds,flightSeconds:flightSeconds,stopwatchSeconds:stopwatchSeconds,
                         flightButton:flightButton,stopwatchButton:stopwatchButton})
     propertySchema: ({
-        timeSeconds:{displayName:"Time of day",type:"number",unit:"s",min:0,max:86400,step:1,bindable:true},
-        flightSeconds:{displayName:"Flight time",type:"number",unit:"s",min:0,max:43200,step:1,bindable:true},
-        stopwatchSeconds:{displayName:"Stopwatch",type:"number",unit:"s",min:0,max:3600,step:1,bindable:true},
-        flightButton:{displayName:"Flight button",type:"enum",bindable:true,access:"readWrite",
+        timeSeconds:{order:0,displayName:"Текущее время",type:"number",unit:"s",format:"time",min:0,max:86400,step:1,bindable:true},
+        flightSeconds:{displayName:"Время полёта",type:"number",unit:"s",format:"time",min:0,max:43200,step:1,bindable:true},
+        stopwatchSeconds:{displayName:"Секундомер",type:"number",unit:"s",format:"time",min:0,max:3600,step:1,bindable:true},
+        flightButton:{displayName:"Кнопка полётного времени",action:"полёт",type:"enum",bindable:true,access:"readWrite",
             values:[{label:"Released",value:0},{label:"Pressed",value:1}]},
-        stopwatchButton:{displayName:"Stopwatch button",type:"enum",bindable:true,access:"readWrite",
+        stopwatchButton:{displayName:"Кнопка секундомера",action:"секундомер",type:"enum",bindable:true,access:"readWrite",
             values:[{label:"Released",value:0},{label:"Pressed",value:1}]}
     })
     function synchronizeState(name, value) {

@@ -63,12 +63,12 @@ BaseSceneComponent {
         lampColor: {displayName:"Color",type:"enum",values:[{label:"Green",value:"green"},{label:"Red",value:"red"},{label:"Yellow",value:"yellow"}]},
         fontSize: {displayName:"Font size",type:"number",min:1,max:200,step:1,unit:"px"},
         "m_text": {
-            label: "Label",
+            displayName: "Текст на приборе", label: "Label",
             type: "string",
             bindable: true
         },
         "m_value": {
-            label: "Alarm",
+            displayName: "Состояние лампы", label: "Alarm",
             type: "bool",
             bindable: true
         }

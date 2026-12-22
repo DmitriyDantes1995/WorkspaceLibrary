@@ -2,6 +2,7 @@ import QtQuick 2.15
 
 ControlState {
     id: root
+    componentInfo: ({ interaction: "Щёлкните по делению регулятора" })
     property var angles: [-120, -90, -60, -30, 0]
     property real inputCenterX: width / 2
     property real inputCenterY: height / 2

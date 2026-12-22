@@ -11,8 +11,17 @@ Item {
     property string my_steps: ""
     property string propertyObj: ""
     property string previewSource: ""
-    property var customProperties: ({})
+    // Authoring metadata stays in the library. Only property values belong to the scene.
+    property var componentInfo: ({})
     property var propertySchema: ({})
+    property var customProperties: {
+        const values = {}
+        for (const key of Object.keys(propertySchema)) {
+            if (root.hasOwnProperty(key))
+                values[key] = root[key]
+        }
+        return values
+    }
     property var substrateHint: null
 
     // Scene stacking contract. userZ is the value edited and serialized by
@@ -66,6 +75,19 @@ Item {
     onHeightChanged: {
         if (preserveAspectRatio && preservedAspectRatio <= 0)
             Qt.callLater(capturePreservedAspectRatio)
+    }
+
+    // Gesture handlers use this entry point. Restoring a scene and playing a frame
+    // use setCustomProperty directly and must never generate outbound commands.
+    function commitUserProperty(name, value) {
+        const field = propertySchema[name]
+        if (!field?.bindable || (field.access !== "readWrite" && field.access !== "write")
+                || !root.hasOwnProperty(name) || root[name] === value)
+            return
+        const previous = root[name]
+        setCustomProperty(name, value)
+        if (previous !== root[name])
+            userPropertyChanged(name, root[name])
     }
 
     function setCustomProperty(name, value) {

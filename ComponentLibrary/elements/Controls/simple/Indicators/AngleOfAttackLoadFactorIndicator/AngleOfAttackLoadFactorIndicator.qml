@@ -2,6 +2,7 @@ import QtQuick 2.15
 import common_qml 1.0
 
 BaseSceneComponent {
+    componentInfo: ({ title: "Угол атаки и перегрузка" })
     id: root
     substrateHint: ({shape: "circle", cx: 0.5, cy: 0.5, r: 0.48})
     preserveAspectRatio: true
@@ -69,14 +70,14 @@ BaseSceneComponent {
             type: "number", bindable: false,
             min: 0, max: 360, step: 1, unit: "°", hidden: true
         },
-        "alphaValue": {displayName:"Value",type:"number",bindable:true,step:0.1,order:10,gaugeChannel:"alpha"},
+        "alphaValue": {min:alphaInputMin,max:alphaInputMax,displayName:"Угол атаки",type:"number",bindable:true,step:0.1,order:10,gaugeChannel:"alpha"},
         "alphaMappingMode": {displayName:"Mode",type:"enum",order:11,gaugeChannel:"alpha",values:[{label:"Linear",value:"Linear"},{label:"By points",value:"ByPoints"}]},
         "alphaInputMin": {displayName:"Input Min",type:"number",order:12,gaugeChannel:"alpha",visibleWhen:{property:"alphaMappingMode",equals:"Linear"}},
         "alphaInputMax": {displayName:"Input Max",type:"number",order:13,gaugeChannel:"alpha",visibleWhen:{property:"alphaMappingMode",equals:"Linear"}},
         "alphaOutputMinAngle": {displayName:"Angle Min",type:"number",unit:"°",order:14,gaugeChannel:"alpha",visibleWhen:{property:"alphaMappingMode",equals:"Linear"}},
         "alphaOutputMaxAngle": {displayName:"Angle Max",type:"number",unit:"°",order:15,gaugeChannel:"alpha",visibleWhen:{property:"alphaMappingMode",equals:"Linear"}},
         "alphaMappingPoints": {displayName:"Calibration Points",type:"calibrationPoints",order:16,gaugeChannel:"alpha",visibleWhen:{property:"alphaMappingMode",equals:"ByPoints"}},
-        "loadFactorValue": {displayName:"Value",type:"number",bindable:true,step:0.1,order:10,gaugeChannel:"loadFactor"},
+        "loadFactorValue": {min:loadFactorInputMin,max:loadFactorInputMax,displayName:"Перегрузка",type:"number",bindable:true,step:0.1,order:10,gaugeChannel:"loadFactor"},
         "loadFactorMappingMode": {displayName:"Mode",type:"enum",order:11,gaugeChannel:"loadFactor",values:[{label:"Linear",value:"Linear"},{label:"By points",value:"ByPoints"}]},
         "loadFactorInputMin": {displayName:"Input Min",type:"number",order:12,gaugeChannel:"loadFactor",visibleWhen:{property:"loadFactorMappingMode",equals:"Linear"}},
         "loadFactorInputMax": {displayName:"Input Max",type:"number",order:13,gaugeChannel:"loadFactor",visibleWhen:{property:"loadFactorMappingMode",equals:"Linear"}},

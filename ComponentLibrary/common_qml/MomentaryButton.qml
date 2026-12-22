@@ -3,6 +3,7 @@ import QtQuick.Window 2.15
 
 ControlState {
     id: root
+    componentInfo: ({ interaction: "Зажмите кнопку и отпустите" })
     property bool held: false
     property rect hitRegion: Qt.rect(0, 0, 1, 1)
     function releaseFromUser() {

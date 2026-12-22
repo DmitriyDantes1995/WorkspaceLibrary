@@ -35,6 +35,7 @@ BaseSceneComponent {
     ]
 
     my_type: "EngineRpmIndicator"
+    componentInfo: ({ title: "Обороты двигателей" })
     my_subtype: "EngineRpmIndicator"
     previewSource: "background.svg"
 
@@ -64,14 +65,14 @@ BaseSceneComponent {
             type: "number", bindable: false,
             min: 0, max: 360, step: 1, unit: "°", hidden: true
         },
-        "n1Value": {displayName:"Value",type:"number",bindable:true,step:0.1,order:10,gaugeChannel:"n1"},
+        "n1Value": {min:n1InputMin,max:n1InputMax,displayName:"Стрелка N1",type:"number",bindable:true,step:0.1,order:10,gaugeChannel:"n1"},
         "n1MappingMode": {displayName:"Mode",type:"enum",order:11,gaugeChannel:"n1",values:[{label:"Linear",value:"Linear"},{label:"By points",value:"ByPoints"}]},
         "n1InputMin": {displayName:"Input Min",type:"number",order:12,gaugeChannel:"n1",visibleWhen:{property:"n1MappingMode",equals:"Linear"}},
         "n1InputMax": {displayName:"Input Max",type:"number",order:13,gaugeChannel:"n1",visibleWhen:{property:"n1MappingMode",equals:"Linear"}},
         "n1OutputMinAngle": {displayName:"Angle Min",type:"number",unit:"°",order:14,gaugeChannel:"n1",visibleWhen:{property:"n1MappingMode",equals:"Linear"}},
         "n1OutputMaxAngle": {displayName:"Angle Max",type:"number",unit:"°",order:15,gaugeChannel:"n1",visibleWhen:{property:"n1MappingMode",equals:"Linear"}},
         "n1MappingPoints": {displayName:"Calibration Points",type:"calibrationPoints",order:16,gaugeChannel:"n1",visibleWhen:{property:"n1MappingMode",equals:"ByPoints"}},
-        "n2Value": {displayName:"Value",type:"number",bindable:true,step:0.1,order:10,gaugeChannel:"n2"},
+        "n2Value": {min:n2InputMin,max:n2InputMax,displayName:"Стрелка N2",type:"number",bindable:true,step:0.1,order:10,gaugeChannel:"n2"},
         "n2MappingMode": {displayName:"Mode",type:"enum",order:11,gaugeChannel:"n2",values:[{label:"Linear",value:"Linear"},{label:"By points",value:"ByPoints"}]},
         "n2InputMin": {displayName:"Input Min",type:"number",order:12,gaugeChannel:"n2",visibleWhen:{property:"n2MappingMode",equals:"Linear"}},
         "n2InputMax": {displayName:"Input Max",type:"number",order:13,gaugeChannel:"n2",visibleWhen:{property:"n2MappingMode",equals:"Linear"}},

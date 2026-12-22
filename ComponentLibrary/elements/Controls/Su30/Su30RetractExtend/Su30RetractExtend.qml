@@ -4,6 +4,7 @@ import common_qml 1.0
 ControlState {
     id: root
     my_type: "Su30RetractExtend"
+    componentInfo: ({ title: "Носки крыла" })
     my_subtype: "Su30RetractExtend"
     componentPath: "elements/Controls/Su30/Su30RetractExtend/Su30RetractExtend.qml"
     previewSource: "preview.png"

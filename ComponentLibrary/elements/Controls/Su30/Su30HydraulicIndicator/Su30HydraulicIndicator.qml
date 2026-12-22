@@ -3,6 +3,7 @@ import common_qml 1.0
 
 BaseSceneComponent {
     id: root
+    componentInfo: ({ title: "Гидросистема" })
     my_type: "Su30HydraulicIndicator"
     my_subtype: "Su30HydraulicIndicator"
     componentPath: "elements/Controls/Su30/Su30HydraulicIndicator/Su30HydraulicIndicator.qml"

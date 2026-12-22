@@ -3,6 +3,7 @@ import common_qml 1.0
 
 BaseSceneComponent {
     id: root
+    componentInfo: ({ title: "Топливо" })
     my_type: "Su30FuelIndicator"
     my_subtype: "Su30FuelIndicator"
     componentPath: "elements/Controls/Su30/Su30FuelIndicator/Su30FuelIndicator.qml"

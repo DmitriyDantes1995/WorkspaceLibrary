@@ -6,6 +6,7 @@ BaseSceneComponent {
     preserveAspectRatio: true
 
     my_type: "clin"
+    componentInfo: ({ title: "Клин" })
     my_subtype: "clin"
     previewSource: "preview.svg"
 

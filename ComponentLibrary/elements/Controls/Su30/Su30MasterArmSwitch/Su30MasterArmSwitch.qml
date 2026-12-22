@@ -6,6 +6,7 @@ import "../../simple/Tumblers/2Position/UniversalToggleSwitch" as Switches
 BaseSceneComponent {
     id: root
     my_type: "Su30MasterArmSwitch"
+    componentInfo: ({ title: "Главный выключатель" })
     my_subtype: "Su30MasterArmSwitch"
     componentPath: "elements/Controls/Su30/Su30MasterArmSwitch/Su30MasterArmSwitch.qml"
     previewSource: "preview.png"

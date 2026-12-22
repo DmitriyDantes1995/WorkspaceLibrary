@@ -7,6 +7,7 @@ RotaryAnalog {
     readonly property string catalogSection: "scaled"
     id: root
     my_type: "Su30HmtdsBright"
+    componentInfo: ({ title: "Яркость", interaction: "Зажмите ручку и поверните мышью" })
     my_subtype: "Su30HmtdsBright"
     componentPath: "elements/Controls/Su30/Su30HmtdsBright/Su30HmtdsBright.qml"
     previewSource: "preview.png"

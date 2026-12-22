@@ -71,7 +71,7 @@ BaseSceneComponent {
     // Canonicalize once that restore finishes, including removed legacy keys.
     Component.onCompleted: Qt.callLater(synchronizeState)
     propertySchema: ({
-        value: {displayName:"Value", type:"number", bindable:true, access:"readOnly", step:0.1},
+        value: {displayName:"Value", type:"number", min:minimumValue, max:maximumValue, bindable:true, access:"readOnly", step:0.1},
         minimumValue: {displayName:"Working minimum", type:"number", step:1},
         maximumValue: {displayName:"Working maximum", type:"number", step:1},
         labelMinimum: {displayName:"Label minimum", type:"number", step:1},

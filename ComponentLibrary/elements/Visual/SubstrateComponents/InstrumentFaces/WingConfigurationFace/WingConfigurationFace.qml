@@ -4,6 +4,7 @@ import common_qml 1.0
 BaseSceneComponent {
     id: root
     my_type: "WingConfigurationFace"
+    componentInfo: ({ title: "Крыло и шасси" })
     my_subtype: "WingConfigurationFace"
     componentPath: "elements/Visual/SubstrateComponents/InstrumentFaces/WingConfigurationFace/WingConfigurationFace.qml"
     previewSource: "7.svg"
@@ -35,9 +36,9 @@ BaseSceneComponent {
         rightUpperFlapOn: rightUpperFlapOn
     })
     propertySchema: ({
-        noseGearOn: { displayName: "Передняя стойка шасси", type: "bool", bindable: true },
-        leftGearOn: { displayName: "Левая стойка шасси", type: "bool", bindable: true },
-        rightGearOn: { displayName: "Правая стойка шасси", type: "bool", bindable: true },
+        noseGearOn: { intervalMs: 3000, reverse: true, displayName: "Передняя стойка шасси", type: "bool", bindable: true },
+        leftGearOn: { intervalMs: 3000, reverse: true, displayName: "Левая стойка шасси", type: "bool", bindable: true },
+        rightGearOn: { intervalMs: 3000, reverse: true, displayName: "Правая стойка шасси", type: "bool", bindable: true },
         centerWarningOn: { displayName: "Красная лампа в центре", type: "bool", bindable: true },
         leftFlapOn: { displayName: "Левый закрылок — нижняя лампа", type: "bool", bindable: true },
         rightFlapOn: { displayName: "Правый закрылок — нижняя лампа", type: "bool", bindable: true },

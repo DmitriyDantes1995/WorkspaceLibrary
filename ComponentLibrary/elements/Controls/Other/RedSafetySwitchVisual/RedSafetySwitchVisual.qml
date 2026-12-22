@@ -17,7 +17,7 @@ BaseSceneComponent {
     readonly property var variantSources: ["Red_Tubler_Middle.svg", "Red_Tubler_Up.svg"]
 
     customProperties: ({ "visualVariant": visualVariant })
-    propertySchema: ({ "visualVariant": { displayName: "Switch feedback", type: "enum", bindable: true, access: "readOnly", values: [{ label: "Red_Tubler_Middle.svg", value: 0 }, { label: "Red_Tubler_Up.svg", value: 1 }] } })
+    propertySchema: ({ "visualVariant": { displayName: "Положение рычага", type: "enum", bindable: true, access: "readOnly", values: [{ label: "Среднее", value: 0 }, { label: "Верхнее", value: 1 }] } })
     AdaptiveSvgImage {
         anchors.fill: parent
         source: Qt.resolvedUrl(root.variantSources[root.visualVariant])

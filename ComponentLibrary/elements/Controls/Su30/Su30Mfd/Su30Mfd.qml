@@ -5,6 +5,7 @@ import "_parts"
 BaseSceneComponent {
     id: root
     my_type: "Su30Mfd"
+    componentInfo: ({ pulseSequence: buttonNames })
     my_subtype: "Su30Mfd"
     componentPath: "elements/Controls/Su30/Su30Mfd/Su30Mfd.qml"
     previewSource: "preview.png"
@@ -112,7 +113,7 @@ BaseSceneComponent {
     propertySchema: {
         var schema = {
             targetWindowTitle: { displayName: "Window title", type: "string", bindable: true },
-            fitMode: { displayName: "Fit mode", type: "enum", bindable: true,
+            fitMode: { displayName: "Fit mode", type: "enum", bindable: false,
                 values: [{label:"Fit",value:"fit"},{label:"Crop",value:"crop"},{label:"Stretch",value:"stretch"}] }
         }
         for (var i = 0; i < buttonNames.length; ++i) {
