@@ -19,6 +19,25 @@ var entries = {
             {"x": 0.395122, "y": 0.49114, "width": 0.292949, "height": 0.3544, "action": "switch", "state": 1}
         ]
     },
+    "stripedLever": {
+        "label": "Black cover with orange stripe",
+        "width": 157.7,
+        "height": 306,
+        "maximum": 1,
+        "stretch": true,
+        "closed": ["../CoveredToggle/_art/red/close_lid.svg", "../CoveredToggle/_art/red/close_lid.svg"],
+        "open": ["../CoveredToggle/_art/red/open_lid_down.svg", "../CoveredToggle/_art/red/open_lid_up.svg"],
+        "legend": {
+            "center": [0.37, 0.852], "size": [0.65, 0.115],
+            "editable": true, "bold": true, "color": "#211a17", "fontScale": 0.59
+        },
+        "regions": [
+            {"x": 0.025, "y": 0.24, "width": 0.84, "height": 0.76, "action": "open"},
+            {"x": 0.10, "y": 0.0, "width": 0.74, "height": 0.34, "action": "close"},
+            {"x": 0.20, "y": 0.59, "width": 0.56, "height": 0.26, "action": "switch", "state": 0},
+            {"x": 0.20, "y": 0.36, "width": 0.56, "height": 0.23, "action": "switch", "state": 1}
+        ]
+    },
     "box": {
         "label": "Box cover",
         "width": 90.66581,

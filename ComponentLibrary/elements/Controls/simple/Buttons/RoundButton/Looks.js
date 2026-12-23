@@ -106,6 +106,21 @@ var entries = {
             "_art/hexagon/state_1.svg"
         ]
     },
+    "hexagonFront": {
+        "label": "White button with hexagonal bezel, front view",
+        "width": 124.8047,
+        "height": 113.1042,
+        "region": [
+            0,
+            0,
+            1,
+            1
+        ],
+        "frames": [
+            "_art/hexagonFront/state_0.svg",
+            "_art/hexagonFront/state_1.svg"
+        ]
+    },
     "reset": {
         "label": "Black reset button",
         "width": 46.19211,

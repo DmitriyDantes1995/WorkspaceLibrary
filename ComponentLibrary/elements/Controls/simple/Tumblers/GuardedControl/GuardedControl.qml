@@ -9,6 +9,8 @@ ControlState {
     id: root
     my_type: "GuardedControl"
     my_subtype: my_type
+    property alias oN: root.value
+    preserveAspectRatio: !!look.stretch
     property string appearance: "horizontal"
     property bool mirrorHorizontally: false
     property bool mirrorVertically: false
@@ -52,8 +54,10 @@ ControlState {
     previewSource: look.closed[0]
 
     customProperties: {
-        const values = { appearance: root.appearance, value: root.value,
+        const values = { appearance: root.appearance, [root.valuePropertyName]: root.value,
                          [root.coverPropertyName]: root.coverValue }
+        if (root.valuePropertyName !== "value")
+            values.valuePropertyName = root.valuePropertyName
         if (root.mirrorHorizontally)
             values.mirrorHorizontally = true
         if (root.mirrorVertically)
@@ -122,9 +126,10 @@ ControlState {
             min: coverLabel.item?.offsetY.min ?? 0, max: coverLabel.item?.offsetY.max ?? 0,
             editorValue: coverLabel.item?.offsetY.value ?? 0, step: 0.5, wheelEnabled: true, unit: "px", order: 5,
             visibleWhen: { property: "supportsCoverTextLayout", equals: true } },
+        valuePropertyName: { hidden: true, bindable: false },
         coverPropertyName: { hidden: true, bindable: false },
         positionValues: { hidden: true, bindable: false },
-        value: { displayName: qsTr("Position"), type: "number", bindable: true, access: "readWrite",
+        [root.valuePropertyName]: { displayName: qsTr("Position"), type: "number", bindable: true, access: "readWrite",
             min: 0, max: root.maximumValue, step: 1, order: 6 },
         [root.coverPropertyName]: { displayName: qsTr("Guard open"),
             type: root.usesGuardOpen ? "bool" : "number", bindable: true,
@@ -147,7 +152,7 @@ ControlState {
         id: artwork
         anchors.fill: parent
         source: Qt.resolvedUrl((root.isCoverOpen ? root.look.open : root.look.closed)[root.frameIndex])
-        fillMode: Image.PreserveAspectFit
+        fillMode: root.look.stretch ? Image.Stretch : Image.PreserveAspectFit
         mirror: root.mirrorHorizontally
         mirrorVertically: root.mirrorVertically
     }

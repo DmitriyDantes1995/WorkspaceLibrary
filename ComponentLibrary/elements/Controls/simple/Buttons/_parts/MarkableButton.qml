@@ -206,7 +206,9 @@ MomentaryButton {
                         return Qt.rect(field === "labelBottomRight" ? rowWidth : 0,
                                        topRowHeight, rowWidth, height - topRowHeight)
                     }
-                    const rowHeight = singleText ? 13 : 9
+                    const caption = root.markingContent(field)
+                    const rowHeight = usesLayout && singleText && caption.includes("\n")
+                        ? height : singleText ? 13 : 9
                     const start = (height - rowHeight) / 2
                     if (field === "labelTop")
                         return Qt.rect(0, hasLowerRow ? 0 : start,
@@ -305,7 +307,6 @@ MomentaryButton {
         y: area.y
         width: area.width
         height: area.height
-        clip: root.my_type === "UniversalButton" || root.markingArrangement !== ""
         FaceText {
             id: textItem
             objectName: slot.legendName
@@ -324,16 +325,17 @@ MomentaryButton {
         property real customFontSize: 0
         property point positionOffset: Qt.point(0, 0)
         readonly property bool automaticSize: customFontSize <= 0
+        readonly property bool multiline: root.markingArrangement !== "" && text.includes("\n")
 
         visible: text.length > 0
         color: "#f3f0e8"
         font.family: "Arial"
         font.bold: true
         font.pixelSize: automaticSize ? (singleLine ? 12 : 9) : Math.max(1, Math.round(customFontSize))
-        minimumPixelSize: 4
+        minimumPixelSize: multiline ? 1 : 4
         fontSizeMode: automaticSize ? Text.Fit : Text.FixedSize
         textFormat: Text.PlainText
-        elide: automaticSize ? Text.ElideRight : Text.ElideNone
+        elide: automaticSize && !multiline ? Text.ElideRight : Text.ElideNone
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         transform: Translate {
