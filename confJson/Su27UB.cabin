@@ -1,0 +1,26 @@
+{
+    "version": 1,
+    "maps": [
+        ":/debug/import/ModelKab.rmp"
+    ],
+    "panels": [
+        {
+            "scene": "Su27.json",
+            "library": "../ComponentLibrary",
+            "bindings": "Su27.bindings.json",
+            "main": true
+        },
+        {
+            "scene": "Su27UBK__Left_Draft101.json",
+            "library": "../ComponentLibrary",
+            "bindings": "Su27UBK__Left_Draft101.bindings.json",
+            "main": false
+        },
+        {
+            "scene": "Su27UBK__right_Draft101.json",
+            "library": "../ComponentLibrary",
+            "bindings": "Su27UBK__right_Draft101.bindings.json",
+            "main": false
+        }
+    ]
+}
