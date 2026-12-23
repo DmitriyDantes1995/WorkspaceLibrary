@@ -25,7 +25,7 @@ Indicator {
         fontSize:{displayName:"Шрифт",type:"number",min:1,max:72,step:1,bindable:false}
     })
     function synchronize(name,next) {
-        if (customProperties[name] !== next) {
+        if (customProperties && customProperties[name] !== next) {
             customProperties[name]=next
             customPropertiesChanged()
         }
