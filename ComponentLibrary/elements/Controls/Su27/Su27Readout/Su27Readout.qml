@@ -21,7 +21,9 @@ BaseSceneComponent {
     readonly property string formattedText:formatValue(value)
     customProperties:({value:value,digits:digits,decimals:decimals,labelText:labelText,style:style,blankWhenZero:blankWhenZero})
     propertySchema:({
-        value:{displayName:"Indicated value",type:"number",step:1,bindable:true,access:"readOnly"},
+        value:{displayName:"Indicated value",type:"number",bindable:true,access:"readOnly",
+               min:0, max:(Math.pow(10,digitCount)-1)/Math.pow(10,decimalCount),
+               step:1/Math.pow(10,decimalCount)},
         digits:{displayName:"Digit positions",type:"number",min:1,max:12,step:1,bindable:false},
         decimals:{displayName:"Decimals",type:"number",min:0,max:6,step:1,bindable:false},
         labelText:{displayName:"Window label",type:"string",bindable:false},
