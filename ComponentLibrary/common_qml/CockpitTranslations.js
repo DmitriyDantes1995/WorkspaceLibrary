@@ -68,7 +68,11 @@ const legends = {
     "su27.scale.threatP": { ru: "П", en: "P" },
     "su27.scale.threatZ": { ru: "З", en: "Z" },
     "su27.scale.chaff": { ru: "ДО", en: "CH" },
-    "su27.scale.flare": { ru: "ЛТЦ", en: "FLR" }
+    "su27.scale.flare": { ru: "ЛТЦ", en: "FLR" },
+    "su27.scale.identificationCc": { ru: "КД", en: "CC" },
+    "su27.scale.identificationFc": { ru: "КП", en: "FC" },
+    "su27.scale.voltageLeft": { ru: "ЛЕВ", en: "LH" },
+    "su27.scale.voltageRight": { ru: "ПРАВ", en: "RH" }
 }
 
 function forLanguage(translations, language, source) {

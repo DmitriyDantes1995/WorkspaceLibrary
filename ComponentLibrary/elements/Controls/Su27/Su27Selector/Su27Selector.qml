@@ -240,7 +240,8 @@ RotaryDiscrete {
                     required property int index
                     required property var modelData
                     objectName: "scaleLegend" + index
-                    legendKey: modelData.key
+                    legendKey: modelData.key ?? ""
+                    text: modelData.text ?? Translations.legend(legendKey, Qt.uiLanguage)
                     x: scaleSurface.width * modelData.bounds[0]
                     y: scaleSurface.height * modelData.bounds[1]
                     width: scaleSurface.width * modelData.bounds[2]

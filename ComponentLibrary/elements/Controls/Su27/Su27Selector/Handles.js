@@ -2,9 +2,11 @@
 
 var entries = {
     arrow: { name: { ru: "Указатель", en: "Pointer" }, size: 55 },
-    bar: { name: { ru: "Планка", en: "Bar" }, size: 63 },
+    bar: { name: { ru: "Планка", en: "Bar" }, size: 63,
+        source: "_parts/_art/bar-handle.svg" },
     diamond: { name: { ru: "Ромб", en: "Diamond" }, size: 52 },
-    paddle: { name: { ru: "Лопатка", en: "Paddle" }, size: 60 },
+    paddle: { name: { ru: "Лопатка", en: "Paddle" }, size: 60,
+        source: "_parts/_art/paddle-handle.svg" },
     deltaH: { name: { ru: "Диск с риской", en: "Marked dial" }, size: 100,
         source: "_parts/_art/deltaH/handle.svg" },
     sau: { name: { ru: "Рукоятка САУ", en: "Flight control knob" }, size: 130,

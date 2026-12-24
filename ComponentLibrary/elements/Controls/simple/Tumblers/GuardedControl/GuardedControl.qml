@@ -10,10 +10,11 @@ ControlState {
     my_type: "GuardedControl"
     my_subtype: my_type
     property alias oN: root.value
-    preserveAspectRatio: !!look.stretch
+    preserveAspectRatio: !stretchArtwork && !!look.stretch
     property string appearance: "horizontal"
     property bool mirrorHorizontally: false
     property bool mirrorVertically: false
+    property bool stretchArtwork: false
     readonly property var catalogVariantProperties: ["appearance"]
     // Old scenes may still refer to artwork with baked-in markings.
     property string marking: "standard"
@@ -62,6 +63,8 @@ ControlState {
             values.mirrorHorizontally = true
         if (root.mirrorVertically)
             values.mirrorVertically = true
+        if (root.stretchArtwork)
+            values.stretchArtwork = true
         if (root.coverPropertyName !== "cover")
             values.coverPropertyName = root.coverPropertyName
         if (root.positionValues.length)
@@ -94,6 +97,7 @@ ControlState {
         marking: { hidden: true, bindable: false },
         mirrorHorizontally: { hidden: true, bindable: false },
         mirrorVertically: { hidden: true, bindable: false },
+        stretchArtwork: { hidden: true, bindable: false },
         coverLegendKey: { displayName: qsTr("Cover inscription"), type: "enum", bindable: false, order: 1,
             group: "Надпись на крышке",
             visibleWhen: { property: "hasPresetLegend", equals: true },
@@ -152,7 +156,7 @@ ControlState {
         id: artwork
         anchors.fill: parent
         source: Qt.resolvedUrl((root.isCoverOpen ? root.look.open : root.look.closed)[root.frameIndex])
-        fillMode: root.look.stretch ? Image.Stretch : Image.PreserveAspectFit
+        fillMode: root.stretchArtwork || root.look.stretch ? Image.Stretch : Image.PreserveAspectFit
         mirror: root.mirrorHorizontally
         mirrorVertically: root.mirrorVertically
     }
