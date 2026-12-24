@@ -34,27 +34,24 @@ BaseSceneComponent {
         x: (root.width - width * scale) / 2
         y: (root.height - height * scale) / 2
         AdaptiveSvgImage { anchors.fill:parent; source:Qt.resolvedUrl("_parts/background.svg"); fillMode:Image.PreserveAspectFit }
+        property real scaleTop: 31
+        property real scaleBottom: 213
+
         Rectangle {
             objectName: "system1PressureBar"
-            x: 10; width: 48
-            y: root.mapLinearValue(root.system1Pressure, 0, 300, 215, 76, true)
-            height: 215 - y
-            color: "#bfd7d0"
+            x: 53.5; width: 4
+            y: root.mapLinearValue(root.system1Pressure, 0, 300, visualRoot.scaleBottom, visualRoot.scaleTop, true)
+            height: visualRoot.scaleBottom - y
+            color: "#d8d6bf"
         }
         Rectangle {
             objectName: "system2PressureBar"
-            x: 72; width: 48
-            y: root.mapLinearValue(root.system2Pressure, 0, 300, 215, 76, true)
-            height: 215 - y
-            color: "#bfd7d0"
+            x: 72.5; width: 4
+            y: root.mapLinearValue(root.system2Pressure, 0, 300, visualRoot.scaleBottom, visualRoot.scaleTop, true)
+            height: visualRoot.scaleBottom - y
+            color: "#d8d6bf"
         }
         AdaptiveSvgImage { anchors.fill:parent; source:Qt.resolvedUrl("_parts/scale.svg"); fillMode:Image.PreserveAspectFit }
-        CockpitLegend {
-            x: 23; y: 5; width: 84; height: 25
-            legendKey: "su27.hydraulic.title"
-            color: "#d6e4dc"
-            font.pixelSize: 19
-        }
         Repeater {
             model: [34, 96]
             CockpitLegend {

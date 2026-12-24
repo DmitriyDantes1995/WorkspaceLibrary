@@ -140,6 +140,8 @@ MomentaryButton {
             z: -1
             source: root.currentState === 1 ? root.pressedFace : root.releasedFace
             fillMode: root.faceFillMode
+            antialiasing: true
+            renderOversampling: Math.abs(root.rotation % 90) > 0.001 ? 1.5 : 1
         }
 
         Loader {
@@ -263,34 +265,25 @@ MomentaryButton {
                     legendName: "buttonBottomRightLegend"
                 }
 
-                Shape {
+                Rectangle {
                     objectName: "buttonHorizontalDivider"
-                    anchors.fill: parent
+                    y: marking.topRowHeight - height / 2
+                    width: marking.width
+                    height: 1.15
                     visible: root.showDivider && marking.dividedRows
                     antialiasing: true
-                    ShapePath {
-                        strokeWidth: 1.15
-                        strokeColor: "#f3f0e8"
-                        fillColor: "transparent"
-                        startX: 0
-                        startY: marking.topRowHeight
-                        PathLine { x: marking.width; y: marking.topRowHeight }
-                    }
+                    color: "#f3f0e8"
                 }
 
-                Shape {
+                Rectangle {
                     objectName: "buttonVerticalDivider"
-                    anchors.fill: parent
+                    x: (marking.width - width) / 2
+                    y: bottomText.y
+                    width: 1.15
+                    height: bottomText.height
                     visible: root.showDivider && marking.splitLowerRow
                     antialiasing: true
-                    ShapePath {
-                        strokeWidth: 1.15
-                        strokeColor: "#f3f0e8"
-                        fillColor: "transparent"
-                        startX: marking.width / 2
-                        startY: bottomText.y
-                        PathLine { x: marking.width / 2; y: bottomText.y + bottomText.height }
-                    }
+                    color: "#f3f0e8"
                 }
             }
         }

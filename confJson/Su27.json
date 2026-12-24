@@ -331,14 +331,14 @@
             "componentPath": "elements/Controls/simple/Indicators/DiscreteTextIndicator/DiscreteTextIndicator.qml",
             "customProperties": {
                 "backgroundColor": "#afc3c2",
-                "fontFamily": "Arial",
+                "fontFamily": "вамва",
+                "localizeCaptions": true,
                 "preset": "ModelKabMode",
                 "textColor": "#ffffff",
-                "value": 0,
-                "localizeCaptions": true
+                "value": 0
             },
             "height": 9.399049881235172,
-            "locked": true,
+            "locked": false,
             "name": "DiscreteTextIndicator_1",
             "opacity": 1,
             "rotation": 0,
@@ -356,10 +356,10 @@
             "customProperties": {
                 "backgroundColor": "#afc3c2",
                 "fontFamily": "Arial",
+                "localizeCaptions": true,
                 "preset": "ModelKabMode",
                 "textColor": "#ffffff",
-                "value": 0,
-                "localizeCaptions": true
+                "value": 0
             },
             "height": 9.399049881235172,
             "locked": true,
@@ -380,10 +380,10 @@
             "customProperties": {
                 "backgroundColor": "#afc3c2",
                 "fontFamily": "Arial",
+                "localizeCaptions": true,
                 "preset": "ModelKabMode",
                 "textColor": "#ffffff",
-                "value": 0,
-                "localizeCaptions": true
+                "value": 0
             },
             "height": 9.399049881235172,
             "locked": true,
@@ -404,10 +404,10 @@
             "customProperties": {
                 "backgroundColor": "#afc3c2",
                 "fontFamily": "Arial",
+                "localizeCaptions": true,
                 "preset": "ModelKabCount",
                 "textColor": "#ffffff",
-                "value": 0,
-                "localizeCaptions": true
+                "value": 0
             },
             "height": 9.399049881235172,
             "locked": true,
@@ -486,13 +486,13 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "MARKER",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "MARKER": {
                         "ru": "МАРКЕР"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 19.467336520541224,
             "locked": true,
@@ -514,13 +514,13 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "INNER ON",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "INNER ON": {
                         "ru": "БЛИЖ\nВКЛЮЧЕН"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 18.077882236516576,
             "locked": false,
@@ -542,13 +542,13 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "INTERACT",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "INTERACT": {
                         "ru": "ВЗАИМОД"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 17.341530595414774,
             "locked": true,
@@ -570,14 +570,14 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "MANUAL PROTEST",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "MANUAL PROTEST": {
-                        "ru": "РУЧНАЯ\nПРОВЕРКА",
-                        "en": "MANUAL\nTEST"
+                        "en": "MANUAL\nTEST",
+                        "ru": "РУЧНАЯ\nПРОВЕРКА"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 17.423571316507733,
             "locked": true,
@@ -599,13 +599,13 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "RESERVE",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "RESERVE": {
                         "ru": "РЕЗЕРВ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 18.20009896091049,
             "locked": true,
@@ -627,13 +627,13 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "LANDING",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "LANDING": {
                         "ru": "ПОСАДКА"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 17.22365596024352,
             "locked": true,
@@ -655,13 +655,13 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "TURN",
-                "m_value": false,
-                "verticalText": true,
                 "m_textTranslations": {
                     "TURN": {
                         "ru": "РАЗВ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": true
             },
             "height": 19.521739130434753,
             "locked": true,
@@ -683,14 +683,14 @@
                 "fontSize": 28,
                 "lampColor": "red",
                 "m_text": "RCS",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "RCS": {
-                        "ru": "СДУ",
-                        "en": "FCS"
+                        "en": "FCS",
+                        "ru": "СДУ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 18.95555555555555,
             "locked": false,
@@ -703,7 +703,7 @@
             "type": "FaultAnnunciator",
             "width": 40.988888888888795,
             "x": 816.1034069566526,
-            "y": 179.09115017654568,
+            "y": 179.09115017654565,
             "z": 0
         },
         {
@@ -712,13 +712,13 @@
                 "fontSize": 28,
                 "lampColor": "red",
                 "m_text": "HYD",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "HYD": {
                         "ru": "ГИДРО"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 18.214814814814787,
             "locked": false,
@@ -740,14 +740,14 @@
                 "fontSize": 28,
                 "lampColor": "red",
                 "m_text": "CONTROL MANUALLY",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "CONTROL MANUALLY": {
-                        "ru": "УПРАВЛЯЙ\nВРУЧНУЮ",
-                        "en": "CONTROL\nMANUALLY"
+                        "en": "CONTROL\nMANUALLY",
+                        "ru": "УПРАВЛЯЙ\nВРУЧНУЮ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 18.92873563218393,
             "locked": false,
@@ -769,13 +769,13 @@
                 "fontSize": 28,
                 "lampColor": "red",
                 "m_text": "FIRE",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "FIRE": {
                         "ru": "ПОЖАР"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 18.733333333333334,
             "locked": false,
@@ -797,13 +797,13 @@
                 "fontSize": 28,
                 "lampColor": "red",
                 "m_text": "LIMIT",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "LIMIT": {
                         "ru": "α, nу\nКРИТИЧ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 19.06666666666669,
             "locked": false,
@@ -825,13 +825,13 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "RH REHEAT",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "RH REHEAT": {
                         "ru": "ФОРСАЖ\nПРАВ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 17.74782608695662,
             "locked": true,
@@ -853,13 +853,13 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "LH REHEAT",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "LH REHEAT": {
                         "ru": "ФОРСАЖ\nЛЕВ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 17.747826086956508,
             "locked": true,
@@ -881,14 +881,14 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "RH ENG START",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "RH ENG START": {
-                        "ru": "ЗАПУСК\nПРАВ",
-                        "en": "RH ENG\nSTART"
+                        "en": "RH ENG\nSTART",
+                        "ru": "ЗАПУСК\nПРАВ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 20.150000000000006,
             "locked": true,
@@ -910,14 +910,14 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "LH ENG START",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "LH ENG START": {
-                        "ru": "ЗАПУСК\nЛЕВ",
-                        "en": "LH ENG\nSTART"
+                        "en": "LH ENG\nSTART",
+                        "ru": "ЗАПУСК\nЛЕВ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 19.900000000000006,
             "locked": true,
@@ -939,7 +939,8 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "VOR/ILS",
-                "m_textTranslations": {},
+                "m_textTranslations": {
+                },
                 "m_value": false,
                 "verticalText": false
             },
@@ -963,14 +964,14 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "STAB TRIM NEUTR",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "STAB TRIM NEUTR": {
-                        "ru": "ТРИМ НЕЙТР\nСТ",
-                        "en": "STAB TRIM\nNEUTR"
+                        "en": "STAB TRIM\nNEUTR",
+                        "ru": "ТРИМ НЕЙТР\nСТ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 21.066666666666634,
             "locked": false,
@@ -992,14 +993,14 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "ALL TRIM NEUTR",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "ALL TRIM NEUTR": {
-                        "ru": "ТРИМ НЕЙТР\nЭЛ",
-                        "en": "AIL TRIM\nNEUTR"
+                        "en": "AIL TRIM\nNEUTR",
+                        "ru": "ТРИМ НЕЙТР\nЭЛ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 20.066666666666748,
             "locked": false,
@@ -1021,14 +1022,14 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "RUD TRIM NEUTR",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "RUD TRIM NEUTR": {
-                        "ru": "ТРИМ НЕЙТР\nРН",
-                        "en": "RUD TRIM\nNEUTR"
+                        "en": "RUD TRIM\nNEUTR",
+                        "ru": "ТРИМ НЕЙТР\nРН"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 20.488607594936553,
             "locked": false,
@@ -1050,14 +1051,14 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "DR CH LOCK OPEN",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "DR CH LOCK OPEN": {
-                        "ru": "ЗАМОК ТП\nОТКРЫТ",
-                        "en": "DR CH LOCK\nOPEN"
+                        "en": "DR CH LOCK\nOPEN",
+                        "ru": "ЗАМОК ТП\nОТКРЫТ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 19.24325484316668,
             "locked": true,
@@ -1079,14 +1080,14 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "DR OH LOCK OPEN",
-                "m_value": false,
-                "verticalText": false,
                 "m_textTranslations": {
                     "DR OH LOCK OPEN": {
-                        "ru": "ЗАМОК ТП\nОТКРЫТ",
-                        "en": "DR CH LOCK\nOPEN"
+                        "en": "DR CH LOCK\nOPEN",
+                        "ru": "ЗАМОК ТП\nОТКРЫТ"
                     }
-                }
+                },
+                "m_value": false,
+                "verticalText": false
             },
             "height": 17.399999999999892,
             "locked": true,
@@ -1108,7 +1109,8 @@
                 "fontSize": 28,
                 "lampColor": "green",
                 "m_text": "",
-                "m_textTranslations": {},
+                "m_textTranslations": {
+                },
                 "m_value": false,
                 "verticalText": false
             },
@@ -1969,6 +1971,77 @@
             "z": 0
         }
     ],
+    "RoundButton": [
+        {
+            "componentPath": "elements/Controls/simple/Buttons/RoundButton/RoundButton.qml",
+            "customProperties": {
+                "appearance": "silver",
+                "fontSize": 18,
+                "labelText": "",
+                "oN": 0,
+                "valuePropertyName": "oN"
+            },
+            "height": 19.57894736842104,
+            "locked": false,
+            "name": "Simple_btn_1",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "stackingOrder": 29,
+            "subtype": "RoundButton",
+            "type": "RoundButton",
+            "width": 19.57894736842104,
+            "x": 432.2777847230901,
+            "y": 91.44430553819222,
+            "z": 0
+        },
+        {
+            "componentPath": "elements/Controls/simple/Buttons/RoundButton/RoundButton.qml",
+            "customProperties": {
+                "appearance": "silver",
+                "fontSize": 18,
+                "labelText": "",
+                "oN": 0,
+                "valuePropertyName": "oN"
+            },
+            "height": 17.310344827586164,
+            "locked": true,
+            "name": "Simple_btn_2",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "stackingOrder": 57,
+            "subtype": "RoundButton",
+            "type": "RoundButton",
+            "width": 17.310344827586164,
+            "x": 587.0986164497263,
+            "y": 692.2382673227837,
+            "z": 0
+        },
+        {
+            "componentPath": "elements/Controls/simple/Buttons/RoundButton/RoundButton.qml",
+            "customProperties": {
+                "appearance": "silver",
+                "fontSize": 18,
+                "labelText": "",
+                "oN": 0,
+                "valuePropertyName": "oN"
+            },
+            "height": 11.08447937131632,
+            "locked": true,
+            "name": "Simple_btn_3",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "stackingOrder": 134,
+            "subtype": "RoundButton",
+            "type": "RoundButton",
+            "width": 11.08447937131632,
+            "x": 764.3005893909626,
+            "y": 641.7072691552063,
+            "z": 0
+        }
+    ],
     "StandardTumbler2Position": [
         {
             "componentPath": "elements/Controls/simple/Tumblers/2Position/StandardTumbler2Position/StandardTumbler2Position.qml",
@@ -1978,7 +2051,7 @@
                 "tipColor": "default",
                 "valuePropertyName": "oN"
             },
-            "height": 25.982912457912374,
+            "height": 23,
             "locked": false,
             "name": "StandardTumbler2Position_1",
             "opacity": 1,
@@ -1987,7 +2060,7 @@
             "stackingOrder": 30,
             "subtype": "StandardTumbler2Position",
             "type": "StandardTumbler2Position",
-            "width": 14.605015377336123,
+            "width": 13,
             "x": 320.5354880051257,
             "y": 206.72683126571889,
             "z": 5
@@ -2056,6 +2129,74 @@
             "width": 14.454790631653658,
             "x": 347.611409012066,
             "y": 210.4241976893453,
+            "z": 0
+        }
+    ],
+    "Su27Selector": [
+        {
+            "componentPath": "elements/Controls/Su27/Su27Selector/Su27Selector.qml",
+            "customProperties": {
+                "handleSize": 0,
+                "handleStyle": "auto",
+                "profile": "training",
+                "value": 0
+            },
+            "height": 60.423497512660795,
+            "locked": true,
+            "name": "Su30TrainSelector_1",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "stackingOrder": 45,
+            "subtype": "Su27Selector",
+            "type": "Su27Selector",
+            "width": 46.41225171262351,
+            "x": 360.38703569830295,
+            "y": 147.55525926589877,
+            "z": 0
+        },
+        {
+            "componentPath": "elements/Controls/Su27/Su27Selector/Su27Selector.qml",
+            "customProperties": {
+                "handleSize": 0,
+                "handleStyle": "auto",
+                "profile": "targetType",
+                "value": 0
+            },
+            "height": 71.82554981049559,
+            "locked": true,
+            "name": "Su30TargetType_2",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "stackingOrder": 55,
+            "subtype": "Su27Selector",
+            "type": "Su27Selector",
+            "width": 71.67091999389602,
+            "x": 214.76075228103957,
+            "y": 592.0422868256929,
+            "z": 0
+        },
+        {
+            "componentPath": "elements/Controls/Su27/Su27Selector/Su27Selector.qml",
+            "customProperties": {
+                "handleSize": 0,
+                "handleStyle": "auto",
+                "profile": "gain",
+                "value": 0
+            },
+            "height": 59.87871847966701,
+            "locked": true,
+            "name": "TpGain_1",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "stackingOrder": 56,
+            "subtype": "Su27Selector",
+            "type": "Su27Selector",
+            "width": 59.749808429118744,
+            "x": 273.24725385209786,
+            "y": 576.7791545257272,
             "z": 0
         }
     ],
@@ -2361,74 +2502,6 @@
             "width": 33.73958333333326,
             "x": 578.412067029329,
             "y": 736.7485941541869,
-            "z": 0
-        }
-    ],
-    "Su27Selector": [
-        {
-            "componentPath": "elements/Controls/Su27/Su27Selector/Su27Selector.qml",
-            "customProperties": {
-                "handleSize": 0,
-                "handleStyle": "auto",
-                "profile": "targetType",
-                "value": 0
-            },
-            "height": 71.82554981049559,
-            "locked": true,
-            "name": "Su30TargetType_2",
-            "opacity": 1,
-            "rotation": 0,
-            "scale": 1,
-            "stackingOrder": 55,
-            "subtype": "Su27Selector",
-            "type": "Su27Selector",
-            "width": 71.67091999389602,
-            "x": 214.76075228103957,
-            "y": 592.0422868256929,
-            "z": 0
-        },
-        {
-            "componentPath": "elements/Controls/Su27/Su27Selector/Su27Selector.qml",
-            "customProperties": {
-                "handleSize": 0,
-                "handleStyle": "auto",
-                "profile": "training",
-                "value": 0
-            },
-            "height": 60.423497512660795,
-            "locked": true,
-            "name": "Su30TrainSelector_1",
-            "opacity": 1,
-            "rotation": 0,
-            "scale": 1,
-            "stackingOrder": 45,
-            "subtype": "Su27Selector",
-            "type": "Su27Selector",
-            "width": 46.41225171262351,
-            "x": 360.38703569830295,
-            "y": 147.55525926589877,
-            "z": 0
-        },
-        {
-            "componentPath": "elements/Controls/Su27/Su27Selector/Su27Selector.qml",
-            "customProperties": {
-                "handleSize": 0,
-                "handleStyle": "auto",
-                "profile": "gain",
-                "value": 0
-            },
-            "height": 59.87871847966701,
-            "locked": true,
-            "name": "TpGain_1",
-            "opacity": 1,
-            "rotation": 0,
-            "scale": 1,
-            "stackingOrder": 56,
-            "subtype": "Su27Selector",
-            "type": "Su27Selector",
-            "width": 59.749808429118744,
-            "x": 273.24725385209786,
-            "y": 576.7791545257272,
             "z": 0
         }
     ],
@@ -4966,6 +5039,52 @@
             "z": 0
         }
     ],
+    "UniversalToggleSwitch": [
+        {
+            "componentPath": "elements/Controls/simple/Tumblers/2Position/UniversalToggleSwitch/UniversalToggleSwitch.qml",
+            "customProperties": {
+                "appearance": "redTip",
+                "tipColor": "default",
+                "value": 1,
+                "valuePropertyName": "value"
+            },
+            "height": 34.16666666666667,
+            "locked": false,
+            "name": "Su30RedTipToggle_2",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "stackingOrder": 41,
+            "subtype": "UniversalToggleSwitch",
+            "type": "UniversalToggleSwitch",
+            "width": 20,
+            "x": 460.5866983372921,
+            "y": 200.95961995249414,
+            "z": 0
+        },
+        {
+            "componentPath": "elements/Controls/simple/Tumblers/2Position/UniversalToggleSwitch/UniversalToggleSwitch.qml",
+            "customProperties": {
+                "appearance": "su30Ring",
+                "tipColor": "default",
+                "value": 1,
+                "valuePropertyName": "value"
+            },
+            "height": 33.977366255143956,
+            "locked": true,
+            "name": "Su30RingToggle_1",
+            "opacity": 1,
+            "rotation": 0,
+            "scale": 1,
+            "stackingOrder": 43,
+            "subtype": "UniversalToggleSwitch",
+            "type": "UniversalToggleSwitch",
+            "width": 24.962962962962905,
+            "x": 147.2107712622031,
+            "y": 586.7408922657321,
+            "z": 0
+        }
+    ],
     "VerticalScaleIndicator": [
         {
             "componentPath": "elements/Controls/Su30/VerticalScaleIndicator/VerticalScaleIndicator.qml",
@@ -5454,15 +5573,15 @@
                 "borderColor": "#ffffff",
                 "borderWidth": 0,
                 "cornerRadius": 0,
-                "fontSize": 3.96,
+                "fontSize": 5.46,
                 "horizontalAlignment": 1,
-                "labelText": "            ГИДР\n         1         2",
+                "labelText": "     ГИДР\n   1         2",
                 "labelTranslations": {
                     "en": "             HYD\n         1         2 \n\n"
                 },
                 "padding": 0,
                 "textColor": "#ffffff",
-                "verticalAlignment": 64,
+                "verticalAlignment": 128,
                 "verticalText": false
             },
             "height": 17.08582209974901,
@@ -5907,7 +6026,7 @@
                 "verticalAlignment": 128,
                 "verticalText": false
             },
-            "height": 27.714902807775445,
+            "height": 23,
             "locked": false,
             "name": "TextLabel_25",
             "opacity": 1,
@@ -6120,9 +6239,9 @@
             "stackingOrder": 160,
             "subtype": "TextLabel",
             "type": "Visual",
-            "width": 27.0,
+            "width": 27,
             "x": 427.5,
-            "y": 71.0,
+            "y": 71,
             "z": 0
         },
         {
@@ -6257,52 +6376,6 @@
             "z": 0
         }
     ],
-    "UniversalToggleSwitch": [
-        {
-            "componentPath": "elements/Controls/simple/Tumblers/2Position/UniversalToggleSwitch/UniversalToggleSwitch.qml",
-            "customProperties": {
-                "appearance": "redTip",
-                "tipColor": "default",
-                "value": 1,
-                "valuePropertyName": "value"
-            },
-            "height": 34.16666666666667,
-            "locked": false,
-            "name": "Su30RedTipToggle_2",
-            "opacity": 1,
-            "rotation": 0,
-            "scale": 1,
-            "stackingOrder": 41,
-            "subtype": "UniversalToggleSwitch",
-            "type": "UniversalToggleSwitch",
-            "width": 20,
-            "x": 460.5866983372921,
-            "y": 200.95961995249414,
-            "z": 0
-        },
-        {
-            "componentPath": "elements/Controls/simple/Tumblers/2Position/UniversalToggleSwitch/UniversalToggleSwitch.qml",
-            "customProperties": {
-                "appearance": "su30Ring",
-                "tipColor": "default",
-                "value": 1,
-                "valuePropertyName": "value"
-            },
-            "height": 33.977366255143956,
-            "locked": true,
-            "name": "Su30RingToggle_1",
-            "opacity": 1,
-            "rotation": 0,
-            "scale": 1,
-            "stackingOrder": 43,
-            "subtype": "UniversalToggleSwitch",
-            "type": "UniversalToggleSwitch",
-            "width": 24.962962962962905,
-            "x": 147.2107712622031,
-            "y": 586.7408922657321,
-            "z": 0
-        }
-    ],
     "__sceneSettings": [
         {
             "componentPath": "",
@@ -6352,77 +6425,6 @@
             "width": 79.37142857142855,
             "x": 567.9725698126547,
             "y": 403.9006684344731,
-            "z": 0
-        }
-    ],
-    "RoundButton": [
-        {
-            "componentPath": "elements/Controls/simple/Buttons/RoundButton/RoundButton.qml",
-            "customProperties": {
-                "appearance": "silver",
-                "fontSize": 18,
-                "labelText": "",
-                "oN": 0,
-                "valuePropertyName": "oN"
-            },
-            "height": 19.57894736842104,
-            "locked": false,
-            "name": "Simple_btn_1",
-            "opacity": 1,
-            "rotation": 0,
-            "scale": 1,
-            "stackingOrder": 29,
-            "subtype": "RoundButton",
-            "type": "RoundButton",
-            "width": 19.57894736842104,
-            "x": 432.2777847230901,
-            "y": 91.44430553819222,
-            "z": 0
-        },
-        {
-            "componentPath": "elements/Controls/simple/Buttons/RoundButton/RoundButton.qml",
-            "customProperties": {
-                "appearance": "silver",
-                "fontSize": 18,
-                "labelText": "",
-                "oN": 0,
-                "valuePropertyName": "oN"
-            },
-            "height": 17.310344827586164,
-            "locked": true,
-            "name": "Simple_btn_2",
-            "opacity": 1,
-            "rotation": 0,
-            "scale": 1,
-            "stackingOrder": 57,
-            "subtype": "RoundButton",
-            "type": "RoundButton",
-            "width": 17.310344827586164,
-            "x": 587.0986164497263,
-            "y": 692.2382673227837,
-            "z": 0
-        },
-        {
-            "componentPath": "elements/Controls/simple/Buttons/RoundButton/RoundButton.qml",
-            "customProperties": {
-                "appearance": "silver",
-                "fontSize": 18,
-                "labelText": "",
-                "oN": 0,
-                "valuePropertyName": "oN"
-            },
-            "height": 11.08447937131632,
-            "locked": true,
-            "name": "Simple_btn_3",
-            "opacity": 1,
-            "rotation": 0,
-            "scale": 1,
-            "stackingOrder": 134,
-            "subtype": "RoundButton",
-            "type": "RoundButton",
-            "width": 11.08447937131632,
-            "x": 764.3005893909626,
-            "y": 641.7072691552063,
             "z": 0
         }
     ]

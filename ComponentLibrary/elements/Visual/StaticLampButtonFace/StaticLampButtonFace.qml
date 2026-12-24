@@ -18,6 +18,8 @@ BaseSceneComponent {
     property alias labelTopOffsetX: face.labelTopOffsetX
     property alias labelTopOffsetY: face.labelTopOffsetY
     property alias markingRotation: face.markingRotation
+    // The local simulation can drive the indicator on decorative button faces.
+    property alias lamp: face.lamp
 
     customProperties: ({
         labelTop: root.labelTop,
@@ -25,7 +27,8 @@ BaseSceneComponent {
         labelTopFontSize: root.labelTopFontSize,
         labelTopOffsetX: root.labelTopOffsetX,
         labelTopOffsetY: root.labelTopOffsetY,
-        markingRotation: root.markingRotation
+        markingRotation: root.markingRotation,
+        lamp: root.lamp
     })
 
     propertySchema: ({
@@ -34,7 +37,8 @@ BaseSceneComponent {
         labelTopFontSize: face.propertySchema.labelTopFontSize,
         labelTopOffsetX: face.propertySchema.labelTopOffsetX,
         labelTopOffsetY: face.propertySchema.labelTopOffsetY,
-        markingRotation: face.propertySchema.markingRotation
+        markingRotation: face.propertySchema.markingRotation,
+        lamp: face.propertySchema.lamp
     })
 
     Buttons.UniversalLampButton {

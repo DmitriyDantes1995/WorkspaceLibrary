@@ -58,6 +58,115 @@ var profiles = {
         angles: [-60, 0, 60], handle: "arrow"
     },
     cockpitHeating: { labels: ["ОТКЛ", "АВТОМАТ", "ГОРЯЧ", "ХОЛОД"], start: -90, end: 90, handle: "arrow" },
+    cabinTemperature: {
+        label: "Cabin temperature · 15–25 °C",
+        minimum: 15,
+        layout: { width: 72, height: 72, centerX: 36, centerY: 36 },
+        start: -150,
+        end: 150,
+        labels: range(15, 25),
+        scaleSource: "_parts/_cad/cabinTemperature.svg",
+        scaleLegends: range(15, 25).map(function(text, index) {
+            const angle = (-150 + index * 30) * Math.PI / 180
+            const radius = 25.5 / 72
+            return {
+                text: text,
+                bounds: [0.43 + radius * Math.sin(angle), 0.435 - radius * Math.cos(angle), 0.14, 0.13],
+                color: "#eae6db"
+            }
+        }).concat([{ text: "°C", bounds: [0.425, 0.801, 0.15, 0.13], color: "#eae6db" }]),
+        handle: "arrow"
+    },
+    intervalCad: {
+        label: "Интервал · правый борт",
+        layout: { width: 73, height: 77, centerX: 37, centerY: 34 },
+        angles: [-139, -120, -59, -31, 0, 33, 60, 90, 121],
+        positions: [{ key: "su27.scale.off" }, "1СД", "1", "2", "3", "—", "1", "2", "3"],
+        scaleSource: "_parts/_cad/intervalCad.svg",
+        scaleLegends: [
+            { key: "su27.scale.off", bounds: [0.06164, 0.74026, 0.31507, 0.12987], color: "#eae6db" },
+            { text: "1СД", bounds: [0.03425, 0.63636, 0.23288, 0.12987], color: "#eae6db" },
+            { text: "1", bounds: [0.11644, 0.21429, 0.09589, 0.11688], color: "#eae6db" },
+            { text: "2", bounds: [0.25342, 0.04545, 0.09589, 0.11688], color: "#eae6db" },
+            { text: "3", bounds: [0.45890, 0.01948, 0.09589, 0.11688], color: "#eae6db" },
+            { text: "1", bounds: [0.82877, 0.21429, 0.09589, 0.11688], color: "#eae6db" },
+            { text: "2", bounds: [0.88356, 0.38312, 0.09589, 0.11688], color: "#eae6db" },
+            { text: "3", bounds: [0.84247, 0.59091, 0.09589, 0.11688], color: "#eae6db" }
+        ],
+        handle: "bar"
+    },
+    salvoCad: {
+        label: "Залп · правый борт",
+        layout: { width: 66, height: 70, centerX: 42, centerY: 32 },
+        angles: [-147, -120, -90, -60],
+        positions: [{ key: "su27.scale.off" }, "1", "2", "4"],
+        scaleSource: "_parts/_cad/salvoCad.svg",
+        scaleLegends: [
+            { key: "su27.scale.off", bounds: [0.14394, 0.81429, 0.34848, 0.14286], color: "#eae6db" },
+            { text: "1", bounds: [0.12879, 0.67857, 0.10606, 0.12857], color: "#eae6db" },
+            { text: "2", bounds: [0.08333, 0.40714, 0.10606, 0.12857], color: "#eae6db" },
+            { text: "4", bounds: [0.12879, 0.19286, 0.10606, 0.12857], color: "#eae6db" }
+        ],
+        handle: "bar"
+    },
+    identificationCheckCad: {
+        label: "AUTO · CC · ±15 · FC",
+        layout: { width: 77, height: 47, centerX: 50, centerY: 34 },
+        angles: [-90, -60, -31, 19],
+        positions: [{ key: "su27.scale.automatic" }, { key: "su27.scale.identificationCc" },
+                    "±15", { key: "su27.scale.identificationFc" }],
+        scaleSource: "_parts/_cad/identificationCheckCad.svg",
+        scaleLegends: [
+            { key: "su27.scale.automatic", bounds: [0.04545, 0.61702, 0.32468, 0.21277], color: "#eae6db" },
+            { key: "su27.scale.identificationCc", bounds: [0.16883, 0.35106, 0.20779, 0.19149], color: "#eae6db" },
+            { text: "±15", bounds: [0.29870, 0.10638, 0.23377, 0.21277], color: "#eae6db" },
+            { key: "su27.scale.identificationFc", bounds: [0.66234, 0.11702, 0.18182, 0.19149], color: "#eae6db" }
+        ],
+        handle: "paddle"
+    },
+    sduTestCad: {
+        label: "Проверка СДУ · 15 / 13 / 10 / 5 / 3",
+        layout: { width: 82, height: 73, centerX: 41, centerY: 36 },
+        angles: [-61, -113, 180, 114, 58],
+        positions: ["15", "13", "10", "5", "3"],
+        scaleSource: "_parts/_cad/sduTestCad.svg",
+        scaleLegends: [
+            { text: "15", bounds: [0.04268, 0.19863, 0.15854, 0.12329], color: "#eae6db" },
+            { text: "13", bounds: [0.04268, 0.63699, 0.15854, 0.12329], color: "#eae6db" },
+            { text: "10", bounds: [0.42073, 0.84247, 0.15854, 0.12329], color: "#eae6db" },
+            { text: "5", bounds: [0.77439, 0.63699, 0.10976, 0.12329], color: "#eae6db" },
+            { text: "3", bounds: [0.77439, 0.19863, 0.10976, 0.12329], color: "#eae6db" }
+        ],
+        handle: "bar"
+    },
+    highCodeCad: {
+        label: "Высокий · правый борт",
+        layout: { width: 66, height: 57, centerX: 36, centerY: 38 },
+        angles: [57, 26, -42, -66],
+        positions: ["III-2", "III-1", "II", "I"],
+        scaleSource: "_parts/_cad/highCodeCad.svg",
+        scaleLegends: [
+            { text: "I", bounds: [0.1515, 0.2456, 0.0909, 0.1579], color: "#eae6db" },
+            { text: "II", bounds: [0.3182, 0.1053, 0.1212, 0.1579], color: "#eae6db" },
+            { text: "III-1", bounds: [0.5455, 0.0965, 0.2727, 0.1579], color: "#eae6db" },
+            { text: "III-2", bounds: [0.7121, 0.2544, 0.2727, 0.1579], color: "#eae6db" }
+        ],
+        handle: "paddle"
+    },
+    stabilizerCheckCad: {
+        label: "Контроль стабилизатора · правый борт",
+        layout: { width: 64, height: 61, centerX: 34, centerY: 39 },
+        angles: [-60, 0, 60],
+        positions: [{ key: "su27.scale.off" }, { key: "su27.scale.voltageLeft" },
+                    { key: "su27.scale.voltageRight" }],
+        scaleSource: "_parts/_cad/stabilizerCheckCad.svg",
+        scaleLegends: [
+            { key: "su27.scale.off", bounds: [0.0352, 0.1680, 0.2969, 0.1475], color: "#eae6db" },
+            { key: "su27.scale.voltageLeft", bounds: [0.4063, 0.0738, 0.2500, 0.1475], color: "#eae6db" },
+            { key: "su27.scale.voltageRight", bounds: [0.7031, 0.1680, 0.2813, 0.1475], color: "#eae6db" }
+        ],
+        handle: "paddle"
+    },
     training: {
         label: "TRAIN · Су-30",
         layout: { width: 106, height: 138, centerX: 66, centerY: 91 },

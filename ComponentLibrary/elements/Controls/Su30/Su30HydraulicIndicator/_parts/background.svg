@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 235"><rect x="0" y="0" width="130" height="235" rx="3" fill="#34494e" stroke="#172c32"/><rect x="6" y="60" width="56" height="169" rx="0" fill="#172a30" stroke="#819392"/><rect x="68" y="60" width="56" height="169" rx="0" fill="#172a30" stroke="#819392"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 235">
+  <defs>
+    <linearGradient id="frame" x2="0" y2="1">
+      <stop stop-color="#4c5150"/>
+      <stop offset="1" stop-color="#303434"/>
+    </linearGradient>
+    <linearGradient id="window">
+      <stop stop-color="#222929"/>
+      <stop offset=".46" stop-color="#14191a"/>
+      <stop offset="1" stop-color="#1b2223"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="128" height="233" rx="4" fill="url(#frame)" stroke="#262b2c" stroke-width="2"/>
+  <rect x="3" y="3" width="124" height="229" rx="3" fill="none" stroke="#626967"/>
+  <rect x="6" y="6" width="57" height="223" rx="2" fill="url(#window)" stroke="#131819" stroke-width="2"/>
+  <rect x="67" y="6" width="57" height="223" rx="2" fill="url(#window)" stroke="#131819" stroke-width="2"/>
+  <path d="M8 226 V8 H61 M69 226 V8 H122" fill="none" stroke="#687171" stroke-opacity=".44"/>
+  <path d="M61 8 V227 H8 M122 8 V227 H69" fill="none" stroke="#3b4241"/>
+  <path d="M55.5 31 V213 M74.5 31 V213" fill="none" stroke="#656960" stroke-width="4"/>
+  <path d="M59.5 193 V213 M70.5 193 V213" fill="none" stroke="#ac4640" stroke-width="2"/>
+</svg>

@@ -40,6 +40,7 @@ Item {
     property int renderSizeBucket: 32
     property int renderDebounceInterval: 90
     property int maximumTextureSize: 4096
+    property real renderOversampling: 1
 
     // The Constructor exposes its live zoom state. Runtime windows use the
     // existing render size buckets and caller-provided loading options.
@@ -157,6 +158,8 @@ Item {
             targetWidth = Math.max(1, Math.min(limit, Math.ceil(baseWidth * step)))
             targetHeight = Math.max(1, Math.min(limit, Math.ceil(baseHeight * step)))
         }
+        targetWidth = Math.min(limit, Math.ceil(targetWidth * renderOversampling))
+        targetHeight = Math.min(limit, Math.ceil(targetHeight * renderOversampling))
 
         // Staying in the same bucket means the currently cached SVG raster is
         // already sufficient. Avoid assigning sourceSize and reloading it.
@@ -271,6 +274,7 @@ Item {
         anchors.fill: parent
         source: root.source
         smooth: root.smooth
+        antialiasing: root.antialiasing
         asynchronous: root.asynchronous
                       || (root._zoomWindow !== null && root._naturalImplicitWidth > 0
                           && root._naturalImplicitHeight > 0)
@@ -290,6 +294,7 @@ Item {
     }
 
     onSourceChanged: scheduleSourceSizeUpdate()
+    onRenderOversamplingChanged: scheduleSourceSizeUpdate()
     // A scene SVG shown again may need the raster it skipped while hidden.
     onVisibleChanged: if (visible && _sceneViewport) scheduleSourceSizeUpdate()
     Window.onWindowChanged: scheduleObserverRebuild()

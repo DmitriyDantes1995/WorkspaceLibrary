@@ -24,7 +24,6 @@ const legends = {
     "su27.fuel.tank3": { ru: "Б3", en: "T3" },
     "su27.fuel.tank4": { ru: "Б4", en: "T4" },
     "su27.fuel.reserve": { ru: "ОСТ", en: "REM" },
-    "su27.hydraulic.title": { ru: "ГИДР", en: "HYD" },
     "su27.hydraulic.units": { ru: "кгс/см²", en: "kgf/cm²" },
     "su27.display.heading": { ru: "КУРС", en: "HDG" },
     "su27.display.barometric": { ru: "БАРО", en: "BARO" },
@@ -68,7 +67,11 @@ const legends = {
     "su27.scale.threatP": { ru: "П", en: "P" },
     "su27.scale.threatZ": { ru: "З", en: "Z" },
     "su27.scale.chaff": { ru: "ДО", en: "CH" },
-    "su27.scale.flare": { ru: "ЛТЦ", en: "FLR" }
+    "su27.scale.flare": { ru: "ЛТЦ", en: "FLR" },
+    "su27.scale.identificationCc": { ru: "КД", en: "CC" },
+    "su27.scale.identificationFc": { ru: "КП", en: "FC" },
+    "su27.scale.voltageLeft": { ru: "ЛЕВ", en: "LH" },
+    "su27.scale.voltageRight": { ru: "ПРАВ", en: "RH" }
 }
 
 function forLanguage(translations, language, source) {
