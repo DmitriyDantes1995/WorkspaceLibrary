@@ -3,7 +3,7 @@
     {"objectId": "Su27Selector_2", "property": "value", "source": "tbl_sau_m", "states": [0, 1, 2, 3]},
     {"objectId": "Su27Selector_3", "property": "value", "source": "tbl_arkch", "states": [0, 1, 2, 3, 4, 5, 6, 7, 8]},
     {"objectId": "Su27Selector_4", "property": "value", "source": "tgl_spo_mode", "states": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]},
-    {"objectId": "Su27Selector_5", "property": "value", "source": "tbl_tks_mode", "states": [0, 1, 2, 3]},
+    {"objectId": "Su27Selector_5", "property": "value", "source": "tbl_tks_mode", "states": [3, 2, 1, 0]},
     {"objectId": "Su27Selector_6", "property": "value", "source": "tbl_tks_rang", "states": [0, 1, 2]},
     {"objectId": "UniversalToggleSwitch_1", "property": "value", "source": "tbl_pvdheating"},
     {"objectId": "UniversalToggleSwitch_2", "property": "value", "source": "tbl_pvdheating_res"},
